@@ -79,6 +79,29 @@ P1′ fivefold survivor is E/K. The P2′ survivors are A/K, A/R and L/K.
 Ratios share rows. Sample counts describe the assayed reporters. The paper
 provides no pairwise confidence intervals.
 
+Including long reporters assayed too slowly for fitted constants changes
+the denominator. Among the eight P2′ identities assayed in both backgrounds,
+12 short comparisons exceed fivefold. Three persist, six fail and three
+are unresolved (M/K, N/K, N/R). Thus at most 6/12 could persist. Adding
+Gly, which was absent from the long panel, introduces four more unknowns
+(G/K, G/R, G/M, G/N): the nominal range is 3/16 to 10/16. Treating either
+absence or slow hydrolysis as zero would change the question. Reconstructing
+from rounded turnover and Michaelis constants preserves all 43 complete-case
+direction/tie classifications and fivefold flags. Individual fitted uncertainties
+and covariances are unavailable.
+
+The claim of at most half applies to the published point estimates.
+Allowing every efficiency to vary independently by ±5% around its printed
+value, with each reporter's value shared across its pairs, still permits
+at most half even if the short qualifying set is reselected. A wider
+illustrative envelope allowing both turnover and KM to move by ±5% can
+admit a 7/13 majority if both slow long values take favorable values.
+One joint short-row example (mM⁻¹ s⁻¹) is M 28.83, N 34.54, R 5.59
+and L 116.21. M/R then joins the short qualifiers. The two slow long
+rows would each need to exceed long R by at least fivefold. These are
+mathematical sensitivity scenarios, with no claim that a favorable
+unmeasured rate is likely or that the envelopes are confidence intervals.
+
 **Do short preferences improve prediction?** For 12 reference-relative
 substitutions (7 P1′, 5 P2′) hold out one identity at a time within position.
 Use log₂ efficiencies relative to the shared short #6 and long #7 controls.
@@ -88,6 +111,13 @@ median long change among the other identities gives 0.521 (P1′ 0.395,
 P2′ 0.696). The short-blind median gives 12/12 directions, copying gives
 11/12. The reference wins every long comparison here. An in-panel result
 with shared controls does not calibrate the pilot, which varies upstream P2.
+
+Two reported P3′ examples challenge directional transfer outside this
+calculation. The prose gives short Ser and Ala efficiencies of 186 and 111,
+above the Asp reference at 77. In Table 5, Ser and Ala are 3222 and 1214,
+both below Asp at 8500. Copying the short direction misses both. The authors
+selected the two highest short activities and did not tabulate those products'
+bond assignments; these examples are excluded from the matched-bond totals.
 
 **Which P2 Lys/Thr values are independently matched?** The original
 [Brenner & Fuller Table 3, NIH scan](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f19a/48357/4ca949414ce2/pnas01077-0141.png)
@@ -106,6 +136,17 @@ and Lys denominator. These support the direction and exceed fivefold on
 their MCA scales. Their statistical independence from the original table
 and the number of additional strictly matched contrasts are unknown.
 
+**Transfer at P2 itself.** Four shared P2 identities in Figure 4 give six
+plotted contrasts. Five keep their direction across the MCA and internally
+quenched formats. Selecting either short Arg point, four of the five short
+fivefold contrasts stay fivefold: K/P, K/norleucine, R/P and R/norleucine.
+P/norleucine falls from approximately 6.5 to 2.45. The first value lies
+near the boundary on the scale of the plotted symbols. K/R reverses slightly.
+These counts refer to normalized points on the graph. Their comparisons share
+residues and controls, and individual reporter backgrounds are incompletely
+specified. Thr has no internally quenched point. These are closer to the
+pilot in position, but they cannot supply its missing Lys/Thr ratio.
+
 **How large a context effect would matter?** A 268.18-fold ratio requires
 an attenuation greater than 53.64-fold to fall below fivefold. Among the
 quantified downstream reporter pairs, adding Tyr attenuates the P2′ Phe/Lys
@@ -113,6 +154,14 @@ preference from 109.43 to 1.501 (72.93-fold), and Tyr/Lys from 86.79 to
 1.501 (57.84-fold). The largest P1′ attenuation is 7.65-fold (Met/Tyr).
 These are observed changes in other comparisons. They establish neither
 a bound nor a correction factor for an MCA-to-peptide P2 Lys/Thr transfer.
+
+For F/K and Y/K the short-to-long changes are primarily in turnover:
+the respective turnover ratios fall from about 333 and 600 to 0.75. The
+apparent inverse-KM contributions move in the opposite direction. In the
+actual upstream K/T MCA contrast, the turnover ratio is 23/18 = 1.28 and
+the inverse-KM ratio is 800/3.9 ≈ 205. A large change at P2′ demonstrates
+a possible scale of context dependence without identifying the physical
+cause of the upstream Lys/Thr result.
 
 **Follow-up on matched peptide-bond data.** The coauthors' later Table II,
 set A, lists the Tyr–X–Arg↓Glu reporter series with seven P2 residues
@@ -155,6 +204,41 @@ constants. Directly measured rates require no fit of either Michaelis constant.
 Separate reactions could supply supporting data, but would leave performance
 in the mixture open. Keep a nondetection as a bound. [Cornish-Bowden, 1984](https://pubmed.ncbi.nlm.nih.gov/6748701/).
 
+Use initial molar slopes after any rapid transient and before appreciable
+substrate depletion. In the original [1992 Fig. 5](https://brennerlab.net/files/brenner92.pdf#page=4),
+a separate MCA reporter gave a 10.3 ± 0.1 pmol burst intercept with 10.0
+pmol enzyme; the subsequent linear slope is a different quantity. For
+the 1992 matched MCA pair, the fitted equal-concentration *separate*
+reaction rate ratio is (23/18)(800+s)/(3.9+s), with s in µM. It crosses
+fivefold at about 269 µM. The simultaneous-competition calculation
+cancels the common denominator. Neither calculation is a measured mixture
+result. Manfredi identifies cleavage products by chromatographic comparison
+with standards, sometimes supplemented by sequencing or mass spectrometry.
+Its fluorescence kinetics are individual-substrate measurements.
+
+Under a verified molar balance with stable primary products, the initial
+common-product slope c is the sum of the two intended fluxes. If n is the
+K-specific product slope, the T-specific flux is c−n. K is at least fivefold
+faster precisely when 6n−5c ≥ 0, for positive total flux. A positive lower
+bound on this contrast suffices even if a ratio estimate is unstable.
+This interpretation requires evidence for calibration, correct cut identity
+and closure. The shared signal by itself cannot allocate the flux. The
+[Winter Fig. S3A](https://doi.org/10.1128/mBio.01514-16) bars for the eight
+yeast Kex2 reporter sites encode the time a cleavage was first observed;
+four first appear at 15 minutes and four at 240 minutes. Detection bins
+do not provide these molar slopes.
+
+An alternative model-based interpretation exists for an archived quantitative
+competition endpoint. If each parent is consumed only by its intended
+irreversible cut, relative kinetics stay constant and the substrates share
+free enzyme, let fK and fT be their fractions remaining at one common time.
+Integrating the alternative-substrate equations gives r = ln(fK)/ln(fT),
+so r ≥ 5 iff fK ≤ fT⁵ (both fractions strictly between zero and one).
+For example, fT = 0.8 and fK = 0.32768 give r = 5 but the accumulated
+product ratio is only 3.36. No such paired fixed-substrate fractions have
+been reported in the checked evidence. Direct initial slopes avoid the
+integrated model assumptions. [Competition kinetics](https://doi.org/10.1042/bj2110511).
+
 **Run receipt.** Run 20261208T040711Z-kex2 (epoch 18) began at 04:07:11 UTC
 on December 8, base `f32daaa6`. The prior scheduled run lasted 8 min 55 s
 and stopped for an assay before checking the reporter label. After the
@@ -177,9 +261,11 @@ Both returned source observations and calculations. The dispatch receipts
 expose those requests and task paths, without separate serving-model
 attestations. The scientific lead computed the table and held-out comparison;
 the reviewer independently checked the counts, preceding slot, MCA figure and
-attenuation. Next resolve what the unquantifiable long reporters can change
-in the fivefold conclusion, and what published burst versus steady-state
-measurements mean for a product-resolved initial-rate claim.
+attenuation. The censoring analysis above and product-readout comparisons are complete.
+Next check whether Winter's archived synthetic yeast-control signals can
+be assigned to the eight previously reported cuts and whether calibrated
+quantitative time-course evidence exists for that arm. Keep the closed
+membership search closed.
 
 **Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
 Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
