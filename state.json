@@ -1,5 +1,5 @@
 {
-  "active_run_id": "20261208T141141Z-panels",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-measured-context-dec08",
-    "repository_commit": "8f97bcd29fd3614c19c7b65f0f645c487d54b741",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 19,
-    "heartbeat_at": "2026-12-08T15:05:47Z",
-    "lease_expires_at": "2026-12-08T15:20:47Z",
-    "owner": "6ac8bd9a-f5900853-c0f0-8322-89aa-ea792a20e737"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
