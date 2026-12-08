@@ -334,6 +334,25 @@ At pH 5, EAS/DAD fell from 7.37 to 2.51 with KCl, opposite to the crossings at 7
 
 Coordinator 6b18398d-eb44-83ea-9834-bbc8b4a02182, lead 6b183a42-cff4-83ea-b285-3798ff719180, reviewer 6b1839c4-72f4-83ea-869c-dbca27822183, calibration analyst 6b183a4d-87b4-83ea-a323-c4f42f6be194. Intermediate checkpoint under epoch 22. Next withhold the adjacent pH 7.5/8 block and test transfer when an entire reporter's +K series is withheld. Both fixed-pair slopes stay unmeasured.
 
+**Can the potassium response transfer to a withheld reporter?** With the two adjacent pHs 7.5 and 8.0 withheld together, measured EAS/DAD 5 mM ratios are 5.48/5.88. Constant gain predicts 4.52/3.85, local log-linear interpolation 4.60/4.60, separate bell curves 5.08/4.997, and shape-preserving cubic interpolation 5.26/4.91. A one-pixel panel offset reverses the fitted pH 8 classification. The measured 5.88 survives. Across 12 overlapping adjacent blocks, 109 scored appearances represent 55 unique contrasts. Constant and separate fits recover 7/22 and 20/22 crossing appearances with 11 and 14 false positives. Predicting no crossings gets 87/109 correct and misses every crossing. The separate fit gets 93/109. On 76 jointly bracketed appearances, local log-linear interpolation has lower log₂ error (0.236 versus 0.319 for separate fits).
+
+For each reporter in turn, hold out its whole +K series. Compare a unit gain to the pointwise median gain of three other reporters. With one same-reporter measurement at pH 7 allowed, compare carrying that gain unchanged versus multiplying it by the median donor g(pH)/g(7). Here g is the within-reporter +K/zero-K signal ratio. Score pH 5.5/6/6.5/7.5/8/8.5, excluding 7. Mean absolute errors in log₂ units:
+
+| Prediction | EAD | DAD | EHD | EAS | Pooled |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unit gain | .476 | .466 | .661 | .554 | .539 |
+| Median donor gain | .555 | .810 | .693 | .559 | .654 |
+| Constant same-reporter pH 7 gain | .185 | .466 | .661 | .554 | .467 |
+| Same-reporter pH 7 × donor relative changes | .659 | .940 | .841 | .734 | .794 |
+
+The median donor gain recovered 9/24 activation/inhibition directions, carrying the same reporter's pH 7 gain recovered 15/24, and adding donors' pH dependence recovered 6/24. Dropping pH 5.5 preserved the ordering. A pH curve can interpolate a measured reporter yet give a poor correction for another measured reporter. [Primary figure](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr4_lrg.jpg).
+
+In Fig. 1C, EAD/DAD/EAS showed 5/0 mM signal ratios of 1.224/1.022/1.094 in Bis-Tris. In Fig. 4 at pH 7 in multicomponent buffer these were about 1.277/.881/1.259. Copying the exact Fig. 1C reporter to Fig. 4 gave error .159 versus .289 for unity and .279 from the two other source reporters' geometric mean. In reverse, unity scored .151 versus .159 for copying. The forward advantage survived allowing the overlapping Fig. 1C zero markers to span 97–103. The reverse difference was unresolved. These are marker-reading sensitivities, with no paired biological uncertainty. From the Fig. 4 baseline and Fig. 1C salt change, the predicted EAS/DAD ratio is 3.45 versus 4.61 observed. Dividing the Fig. 4 pH 7 zero-K signal ratio by the 37 °C Bis-Tris turnover ratio (5.03/2.14, interpolated from Fig. 5) gives 1.37. Carrying this value over as q would put the +K pH 8 molar ratio near 4.29; imposing q=1 gives 5.88. The changes in buffer, pH and salt have no measured net-dequenching calibration. [Fig. 1](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr1_lrg.jpg) · [Fig. 5](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr5_lrg.jpg).
+
+The reviewer reran the preceding workers' retained calculations and reproduced the 360-pmol calibration, 0.860/0.999 QRR/LRR conversion estimates and 0.423/1.496 low/high EAS pH ratios. In Winter's pooled synthetic library, yeast-control results identify cuts detected at 15/60/240 min. Quantitative precursor-intensity curves belong to a separate sublibrary. The bounded reread of Winter, Fuller, Brenner and Mizuno supplied no matched molar mixture/solo ratio for these reporters. [Winter](https://pmc.ncbi.nlm.nih.gov/articles/PMC5021810/) · [Brenner](https://brennerlab.net/files/brenner92.pdf#page=4).
+
+Next check the two already-plotted common-AMC reporters and the original dilute specificity panels for threshold switches in a readout closer to molar rate. Epoch 22 remains active.
+
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
