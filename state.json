@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-pooled-errors-dec08",
+    "repository_commit": "727dcb0160cec09b258e7957b931ad68010f6815",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 26,
