@@ -49,15 +49,16 @@ entry. The 6.6-fold Glu/Ser efficiency difference describes a change at P1′,
 a position that is identical in the two chosen peptides. [Study and DOI](https://doi.org/10.1016/j.biochi.2016.10.003)
 · [Accepted manuscript, Table 3 and enzyme methods](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease).
 
-**Next biological decision.** Can the published evidence bound the fivefold
-preference when P2 is changed from Lys to Thr on a shared Arg–Ser
-background? Give priority to an existing matched cell-free measurement on
-synthetic peptides. If the source rows are on different backgrounds,
-determine whether any lower bound follows without assuming that the two
-residue effects are independent. Evidence for recognizing the bond and for
-selecting between substrates answers two different questions. If the
-selectivity remains unidentified, carry forward the specific missing
-mixed-peptide measurement.
+**Next biological decision.** Neither reporter series bounds the fivefold
+preference for the fixed pair. The 2016 study kept Lys at P2, and the
+matched Lys/Thr study used an MCA leaving group. Combining their ratios
+would assume that the effects of these positions transfer across substrates.
+Look for a published cell-free comparison that varies only P2 Lys/Thr on a
+shared Arg–Ser peptide background. Record what was actually assayed and
+whether the source includes uncleaved comparators. An absent sequence in a
+list of cleavage products supplies no rate bound. If a matched result is
+unavailable, the specific missing evidence is initial intended-product
+formation for each of the two fixed peptides together.
 
 **Readout for the fixed pair.** Compare the initial formation rates of the two
 distinct N-terminal products in one mixture, in molar units, and retain the
