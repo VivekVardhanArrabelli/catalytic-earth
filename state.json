@@ -1,5 +1,5 @@
 {
-  "active_run_id": "20261208T151357Z-burst",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-burst-dec08",
-    "repository_commit": "fa69bc2091ff96d1129acc0bbda427db837273be",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 20,
-    "heartbeat_at": "2026-12-08T16:08:47Z",
-    "lease_expires_at": "2026-12-08T16:23:47Z",
-    "owner": "6ac8bd9adeb8819096b82a61101ea18a-853abd5d-8ffc-832d-b198-a61178d49828"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
