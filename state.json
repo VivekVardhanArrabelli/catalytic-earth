@@ -1,5 +1,5 @@
 {
-  "active_run_id": null,
+  "active_run_id": "kex2-joint-panels-1611",
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -15,14 +15,14 @@
     "workers_terminal": false
   },
   "coordinator": {
-    "epoch": 26,
-    "heartbeat_at": null,
-    "lease_expires_at": null,
-    "owner": null
+    "epoch": 27,
+    "heartbeat_at": "2026-12-08T22:17:39Z",
+    "lease_expires_at": "2026-12-08T22:32:39Z",
+    "owner": "6ac8bd9adeb8819096b82a61101ea18a-53341767-946c-832c-99fe-0eb74a8c2466"
   },
   "job": null,
   "job_history": [],
-  "phase": "idle",
+  "phase": "researching",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
