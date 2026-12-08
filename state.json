@@ -1,5 +1,5 @@
 {
-  "active_run_id": "20261208T181507Z-salt-thermal",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-salt-thermal-dec08",
-    "repository_commit": "d179376912a46f6f5de1d184079b2d74d7789f3f",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 23,
-    "heartbeat_at": "2026-12-08T19:03:29Z",
-    "lease_expires_at": "2026-12-08T19:18:29Z",
-    "owner": "6ac8bd9adeb8819096b82a61101ea18a:e09a72f8-80e0-8326-aced-de09472d2aba"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
