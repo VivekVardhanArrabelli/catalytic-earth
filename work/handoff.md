@@ -1,7 +1,7 @@
 # Handoff
 
 <!-- current-research-handoff:start -->
-## Current research handoff — yeast Kex2 peptide preference, 2026-12-07
+## Current research handoff — yeast Kex2 peptide preference, 2026-12-08
 
 The prediction for purified, unmodified yeast Kex2 is faster cleavage of
 `GASLSKR↓SAGTLE` than of `GASLSTR↓SAGTLE`. Fivefold faster initial
@@ -52,10 +52,67 @@ a position that is identical in the two chosen peptides. [Study and DOI](https:/
 **Prediction and next decision.** Retain baker's yeast Kex2 and the
 directional prediction that the Lys peptide is faster. Fivefold remains
 a prospective threshold. Both the target's absolute rate and the fixed-pair
-ratio remain unmeasured. Watch for new cell-free data, including a measured
-matched P2 Lys/Thr comparison on an Arg–Ser background. Reopen analysis
-when new evidence arrives. Neither structure scores (PR #139) nor fitting
-these reporter data would determine the two missing initial rates.
+ratio remain unmeasured. The December 8 owner correction keeps the project active on existing
+cell-free reporter evidence. The original matched-assay searches are closed.
+
+**What transfers across reporter backgrounds?** [Manfredi et al., Results and Tables 2–4](https://doi.org/10.1016/j.biochi.2016.10.003)
+and the [authors' tables](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease)
+report catalytic efficiencies for the short and added-Tyr reporters. The table
+below compares the published point estimates within each position. Each
+unordered pair is oriented by the higher short-reporter efficiency.
+
+| Varied position | Numeric identities with corresponding cuts | All pairs (same direction / reversed / tied) | Short preferences ≥5 | Same direction on longer reporter | Still ≥5 in same direction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P1′ (Tables 2/3) | 8 | 19 / 9 / 0 | 6 | 5 of 6 | 1 of 6 |
+| P2′ (Tables 2/4) | 6 | 11 / 3 / 1 | 9 | 7 of 9 | 3 of 9 |
+
+For reproduction, the aligned short/long efficiencies (mM⁻¹ s⁻¹) are P1′
+E 77/8500, G 20/2778, L 13/1769, M 38/2077, N 12/2571, F 36/2273,
+Y 5/2091, K 10/773. Short #26 cuts after the extra Arg (KRR↓AD), whereas
+long #38 cuts before it (YKR↓RAD). The Results supersede the generic Table 2
+footnote. P2′ values are A 77/8500, L 128/5800, F 58/1286, Y 46/1286,
+K 0.53/857, R 6/1571. Short Gly has no Table 4 entry. Met and Asn have
+measured short values (26 and 31) and reported slow long hydrolysis without
+quantifiable kinetics. Long F/Y is tied as printed. Short F/R and Y/R are
+9.67 and 7.67, respectively, and both become 0.819 on adding Tyr. The only
+P1′ fivefold survivor is E/K. The P2′ survivors are A/K, A/R and L/K.
+Ratios share rows. Sample counts describe the assayed reporters. The paper
+provides no pairwise confidence intervals.
+
+**Do short preferences improve prediction?** For 12 reference-relative
+substitutions (7 P1′, 5 P2′) hold out one identity at a time within position.
+Use log₂ efficiencies relative to the shared short #6 and long #7 controls.
+Copying the short change gives mean absolute log₂ error 1.379. Fitting
+one slope through the origin to the other identities gives 1.248. The
+median long change among the other identities gives 0.521 (P1′ 0.395,
+P2′ 0.696). The short-blind median gives 12/12 directions, copying gives
+11/12. The reference wins every long comparison here. An in-panel result
+with shared controls does not calibrate the pilot, which varies upstream P2.
+
+**Which P2 Lys/Thr values are independently matched?** The original
+[Brenner & Fuller Table 3, NIH scan](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f19a/48357/4ca949414ce2/pnas01077-0141.png)
+has ten rows. Rows 2 and 8 are Boc–Leu–(Lys/Thr)–Arg–MCA. Row 9
+is Boc–Gln–Gly–Arg–MCA. There is no row 13 or second matched Lys/Thr
+pair. Both workers checked the raw scan after a conflicting web rendering.
+The author-hosted PDF has SHA-256
+`ad9098791e50f53afa8f1c7c90bc47dd9c268829a8c9ef2c6ee115cc4dc3feeb`.
+Reading only the cell-free vertical axis of [Bevan Fig. 4A](https://brennerlab.net/files/bevan98.pdf#page=5),
+the two Thr points are approximately 0.039 and 0.016 relative to Lys
+(about 26-fold and 64-fold). The raw figure's ticks are 67.5 pixels per
+decade on the inspected crop. Neither point reproduces 22,000/5,900,000
+(0.00373). The caption names two distinct Thr substrates and pools published
+and unpublished sources without assigning each point a particular sequence
+and Lys denominator. These support the direction and exceed fivefold on
+their MCA scales. Their statistical independence from the original table
+and the number of additional strictly matched contrasts are unknown.
+
+**How large a context effect would matter?** A 268.18-fold ratio requires
+an attenuation greater than 53.64-fold to fall below fivefold. Among the
+quantified downstream reporter pairs, adding Tyr attenuates the P2′ Phe/Lys
+preference from 109.43 to 1.501 (72.93-fold), and Tyr/Lys from 86.79 to
+1.501 (57.84-fold). The largest P1′ attenuation is 7.65-fold (Met/Tyr).
+These are observed changes in other comparisons. They establish neither
+a bound nor a correction factor for an MCA-to-peptide P2 Lys/Thr transfer.
 
 **Follow-up on matched peptide-bond data.** The coauthors' later Table II,
 set A, lists the Tyr–X–Arg↓Glu reporter series with seven P2 residues
@@ -103,10 +160,26 @@ on December 8, base `f32daaa6`. The prior scheduled run lasted 8 min 55 s
 and stopped for an assay before checking the reporter label. After the
 correction in PR #155, this run reopened the matched-panel question.
 The directly rendered 1992 PDF and an independent NIH scan confirmed the
-MCA table values. The published peptide panels and membrane preparation above
-exhausted the identifiable decision-changing comparisons. The next input is
-new product-resolved cell-free data. Check quietly for it. No enzyme change.
+MCA table values. That search for a direct matched measurement is closed.
+The December 8 owner correction supersedes the earlier global watch.
 Continuation is [PR #156](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/156).
+
+**December 8 recovery and current question.** The 07:11 Chicago slot
+(`a12ce15c-11a4-832b-bf81-0f228ee2cb7f`) ran 13:11:23.384–13:12:21.005 UTC
+(57.62 s). There is no attributable calculation, worker ID, control lease
+or scientific commit for that slot. The separate [recovery analyst](https://chatgpt.com/c/6b180208-c10c-83e9-bd40-5a458ea361b8),
+turn `01a255f6-e93a-7669-99a9-f6bbd3b8a385`, was credited in the live
+handoff with the P1′ 1/6 result. This slot independently reproduced it.
+Run `20261208T141141Z-panels` (epoch 19, base `d828cd0`) started
+14:11:41 UTC. Read-only workers `/root/science` and `/root/review` were
+requested with structured model `gpt-6.2-astra` and effort `max`.
+Both returned source observations and calculations. The dispatch receipts
+expose those requests and task paths, without separate serving-model
+attestations. The scientific lead computed the table and held-out comparison;
+the reviewer independently checked the counts, preceding slot, MCA figure and
+attenuation. Next resolve what the unquantifiable long reporters can change
+in the fivefold conclusion, and what published burst versus steady-state
+measurements mean for a product-resolved initial-rate claim.
 
 **Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
 Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
