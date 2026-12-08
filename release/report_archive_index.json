@@ -7,8 +7,8 @@
     "undated": 82
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "242f2221e66a18093b28c7898750e58fb8cb5b9432d071a88787792875f02398",
-  "logical_bytes": 10759014,
+  "git_index_sha256": "409581f4cf610e005bb5482b9c4a4b533c839977cc9727b8e93a91e6c1f33cec",
+  "logical_bytes": 10774209,
   "member_count": 1355,
   "members": [
     {
@@ -4045,8 +4045,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2083885,
-      "git_object_id": "c2552b990d1bb4a7dd6f6014681badd778a4e217",
+      "bytes": 2087689,
+      "git_object_id": "ae1c946a32517379792b921d77073fdf4baee89a",
       "path": "work/handoff.md"
     },
     {
@@ -4387,8 +4387,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 8418,
-      "git_object_id": "bb6bef4d7fcbc30a92e72f0af94f5519efbf61ff",
+      "bytes": 19809,
+      "git_object_id": "42a57af78c7fb80f21b2880c3c8892d0ab5fe819",
       "path": "work/kex2_native_free_dose_certificate.cpp"
     },
     {
@@ -8142,7 +8142,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "e548a8d56244b3f7eca88cf7e31ca02e9055025cb79751519a94f29da1817380",
+  "membership_sha256": "973528dcaff8f690b47f692f0bcde27616ee4480ea244e916a0158725e5c6e6a",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }

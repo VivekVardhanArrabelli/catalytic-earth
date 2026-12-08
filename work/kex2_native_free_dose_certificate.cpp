@@ -1,7 +1,29 @@
-/* Standalone finite interval certificate for common Kex2 reporter endpoints.
-   Compile: g++ -O3 -std=c++17 ce27_lead_exact.cpp -o ce27-check
-   Run: ./ce27-check center, or ./ce27-check rounded
-   Unsupported fast-math optimizations must not be used. */
+/* Finite-conversion exclusion for two historical Kex2 reporter panels.
+ *
+ * Compile with g++ -O3 -std=c++17 (without fast-math). Invoke with 'center'
+ * or 'rounded'. The optional second argument multiplies each upper reported
+ * ratio and divides each lower reported ratio independently. For a decimal
+ * lower bound on that factor, input parsing rounds the supplied factor outward.
+ * The optional third position sets the number of base retention bins.
+ * --omit-mizuno-lrr withholds the Mizuno LRR row; all patent rows remain.
+ * --independent-q allows the QRR retained fraction to differ by preparation.
+ * All nonreference rows still use a shared retention bin across preparations.
+ *
+ * The six box coordinates are the net reference conversion in the patent
+ * and Mizuno panels (x,y), S_p/H_p, 1/H_p, 1/H_m, and v_K/u_K. Here H
+ * denotes exposure per unit net reference conversion. The reporter's raw
+ * conversion is r*x/f with retained fraction f. For G(z) = -log(1-z)/z,
+ * the two time equations in a common-retention bin read
+ *
+ *    u = r_p [p + K v q G(r_p x/f)] / (k f)
+ *    u = r_m h [80 + K v G(r_m y/f)] / (k f).
+ *
+ * Each equation gives a lower and upper affine bound on u at fixed v.
+ * Enclose their feasible polygon in an integer half-plane intersection,
+ * then bound each weighted sum of turnover and KM displacements exactly.
+ * A failed search leaf proves either an empty reporter polygon or excess
+ * pooled displacement for at least one nonnegative weight pair.
+ */
 #include <cstdio>
 #include <cmath>
 #include <vector>
@@ -13,39 +35,453 @@
 #include <string>
 #include <cassert>
 using namespace std;
-using R=double;using I=long long;using H=__int128_t;
-constexpr double inf=numeric_limits<double>::infinity();
-struct W{R l,h;}; R dn(R z){return nextafter(z,-inf);}R up(R z){return nextafter(z,inf);}
-R pm(R a,R b){return (a==0||b==0)?0:a*b;}R lo_mul(R a,R b){return max(0.,dn(pm(a,b)));}R hi_mul(R a,R b){return up(pm(a,b));}
-R lo_div(R a,R b){return max(0.,dn(a/b));}R hi_div(R a,R b){return up(a/b);}
-W add(W a,W b){return {max(0.,dn(a.l+b.l)),up(a.h+b.h)};} W mul(W a,W b){return {lo_mul(a.l,b.l),hi_mul(a.h,b.h)};}W divp(W a,W b){return {lo_div(a.l,b.h),hi_div(a.h,b.l)};}W con(I n){return {double(n),double(n)};}W frac(I n,I d){return divp(con(n),con(d));}
+using Real = double;
+using Integer = long long;
+using WideInteger = __int128_t;
+constexpr double inf = numeric_limits<double>::infinity();
+struct Interval {
+    Real l, h;
+};
+Real lower(Real z) {
+    return nextafter(z, -inf);
+}
+
+Real upper(Real z) {
+    return nextafter(z, inf);
+}
+
+Real positive_product(Real a, Real b) {
+    return (a == 0 || b == 0) ? 0 : a * b;
+}
+
+Real lower_product(Real a, Real b) {
+    return max(0., lower(positive_product(a, b)));
+}
+
+Real upper_product(Real a, Real b) {
+    return upper(positive_product(a, b));
+}
+
+Real lower_quotient(Real a, Real b) {
+    return max(0., lower(a / b));
+}
+
+Real upper_quotient(Real a, Real b) {
+    return upper(a / b);
+}
+
+Interval add(Interval a, Interval b) {
+    return {max(0., lower(a.l + b.l)), upper(a.h + b.h)};
+}
+
+Interval mul(Interval a, Interval b) {
+    return {lower_product(a.l, b.l), upper_product(a.h, b.h)};
+}
+
+Interval divide_positive(Interval a, Interval b) {
+    return {lower_quotient(a.l, b.h), upper_quotient(a.h, b.l)};
+}
+
+Interval integer_interval(Integer n) {
+    return {double(n), double(n)};
+}
+
+Interval fraction_interval(Integer n, Integer d) {
+    return divide_positive(integer_interval(n), integer_interval(d));
+}
+
 // -log(m) for 1/2 <= m <= 1, evaluated by positive atanh series.
-W neglog(R m){if(m==1)return {0,0};W z=divp({dn(1-m),up(1-m)},{dn(1+m),up(1+m)}),z2=mul(z,z),s{0,0},t=z;for(int n=0;n<22;n++){s=add(s,divp(t,con(2*n+1)));t=mul(t,z2);}R rem=hi_div(t.h,lo_mul(45.,dn(1-z2.h)));s.h=up(s.h+rem);return mul(con(2),s);}
-constexpr int G0=2048, G1=512;W H0[G0/2+1],H1[56][G1+1];
-void tables(){W l2=neglog(.5);for(int i=0;i<=G0/2;i++){W x={R(i)/G0,R(i)/G0},a=con(1),s={0,0};for(int n=0;n<65;n++){s=add(s,divp(a,con(n+1)));a=mul(a,x);}s.h=up(s.h+hi_div(a.h,lo_mul(66.,dn(1-x.h))));H0[i]=s;}
- for(int e=0;e<=55;e++)for(int j=G1/2;j<=G1;j++){R m=R(j)/G1,y=ldexp(m,-e);if(y==1){H1[e][j]=con(1);continue;}H1[e][j]=divp(add(neglog(m),mul(l2,con(e))),{dn(1-y),up(1-y)});}}
-R gg(R x,bool upper){if(x<=0)return 1.;if(x>=1)return inf;if(x<=.5){int j=int(x*G0);if(upper&&R(j)/G0<x)j++;return upper?H0[j].h:H0[j].l;}int exponent;R m=frexp(1-x,&exponent);int n=int(m*G1);assert(-exponent>=0&&-exponent<=55&&n>=G1/2&&n<G1);return upper?H1[-exponent][n].h:H1[-exponent][n+1].l;}
-constexpr I CS=10000000,LS=100000000; constexpr int NW=13;constexpr I weights[NW]={0,120,250,400,500,600,700,800,850,900,940,975,1000};
-struct L{I a,b,c;};struct V{I u,v,d;L prev;};struct P{V vs[28];int n;bool center;};
-I norm(I a){return a<0?-a:a;} H side(const V &v,L l){return H(l.a)*v.u+H(l.b)*v.v-H(l.c)*v.d;}
-V meet(L m,L l){H d=H(m.a)*l.b-H(l.a)*m.b, u=H(m.c)*l.b-H(l.c)*m.b, v=H(m.a)*l.c-H(l.a)*m.c;assert(d!=0);if(d<0)d=-d,u=-u,v=-v;assert(d<=INT64_MAX && u<INT64_MAX && u>INT64_MIN && v<INT64_MAX && v>INT64_MIN);return {I(u),I(v),I(d),m};}
-void exactclip(P &p,L l){if(!p.n)return;P r;r.n=0;r.center=p.center&&(l.a+l.b<=l.c);V a=p.vs[p.n-1];H da=side(a,l);for(int j=0;j<p.n;j++){V b=p.vs[j];H db=side(b,l);if((da>0)!=(db>0)){V v=meet(b.prev,l);if(da>0)v.prev=l;r.vs[r.n++]=v;}if(db<=0)r.vs[r.n++]=b;a=b;da=db;}assert(r.n<27);p=r;}
+Interval negative_log_mantissa(Real m) {
+    if (m == 1) return {0, 0};
+    Interval z = divide_positive({lower(1 - m), upper(1 - m)}, {lower(1 + m), upper(1 + m)}), z2 = mul(z, z), s{0, 0}, t = z;
+    for (int n = 0; n < 22; n++) {
+        s = add(s, divide_positive(t, integer_interval(2 * n + 1)));
+        t = mul(t, z2);
+    }
+    Real rem = upper_quotient(t.h, lower_product(45., lower(1 - z2.h)));
+    s.h = upper(s.h + rem);
+    return mul(integer_interval(2), s);
+}
+
+constexpr int small_grid = 2048, mantissa_grid = 512;
+Interval small_table[small_grid / 2 + 1], mantissa_table[56][mantissa_grid + 1];
+// Precompute monotone G enclosures using dyadic arguments and rigorous positive-series remainders.
+void initialize_log_tables() {
+    Interval l2 = negative_log_mantissa(.5);
+    for (int i = 0; i <= small_grid / 2; i++) {
+        Interval x = {Real(i) / small_grid, Real(i) / small_grid}, a = integer_interval(1), s = {0, 0};
+        for (int n = 0; n < 65; n++) {
+            s = add(s, divide_positive(a, integer_interval(n + 1)));
+            a = mul(a, x);
+        }
+        s.h = upper(s.h + upper_quotient(a.h, lower_product(66., lower(1 - x.h))));
+        small_table[i] = s;
+    }
+    for (int e = 0; e <= 55; e++) for (int j = mantissa_grid / 2; j <= mantissa_grid; j++) {
+        Real m = Real(j) / mantissa_grid, y = ldexp(m, -e);
+        if (y == 1) {
+            mantissa_table[e][j] = integer_interval(1);
+            continue;
+        }
+        mantissa_table[e][j] = divide_positive(add(negative_log_mantissa(m), mul(l2, integer_interval(e))), {lower(1 - y), upper(1 - y)});
+    }
+}
+
+Real g_bound(Real x, bool upper) {
+    if (x <= 0) return 1.;
+    if (x >= 1) return inf;
+    if (x <= .5) {
+        int j = int(x * small_grid);
+        if (upper && Real(j) / small_grid < x) j++;
+        return upper ? small_table[j].h : small_table[j].l;
+    }
+    int exponent;
+    Real m = frexp(1 - x, & exponent);
+    int n = int(m * mantissa_grid);
+    assert(-exponent >= 0 && -exponent <= 55 && n >= mantissa_grid / 2 && n < mantissa_grid);
+    return upper ? mantissa_table[-exponent][n].h : mantissa_table[-exponent][n + 1].l;
+}
+
+constexpr Integer cost_units = 10000000, line_units = 100000000;
+constexpr int weight_count = 13;
+constexpr Integer weights[weight_count] = {0, 120, 250, 400, 500, 600, 700, 800, 850, 900, 940, 975, 1000};
+struct HalfPlane {
+    Integer a, b, c;
+};
+struct RationalVertex {
+    Integer u, v, d;
+    HalfPlane prev;
+};
+struct Polygon {
+    RationalVertex vs[28];
+    int n;
+    bool center;
+};
+Integer absolute_integer(Integer a) {
+    return a < 0 ? -a : a;
+}
+
+WideInteger half_plane_residual(const RationalVertex& v, HalfPlane l) {
+    return WideInteger(l.a) * v.u + WideInteger(l.b) * v.v - WideInteger(l.c) * v.d;
+}
+
+RationalVertex intersection(HalfPlane m, HalfPlane l) {
+    WideInteger d = WideInteger(m.a) * l.b - WideInteger(l.a) * m.b, u = WideInteger(m.c) * l.b - WideInteger(l.c) * m.b, v = WideInteger(m.a) * l.c - WideInteger(l.a) * m.c;
+    assert(d != 0);
+    if (d < 0) d = -d, u = -u, v = -v;
+    assert(d <= INT64_MAX && u < INT64_MAX && u > INT64_MIN && v < INT64_MAX && v > INT64_MIN);
+    return {Integer(u), Integer(v), Integer(d), m};
+}
+
+void clip_exactly(Polygon& p, HalfPlane l) {
+    if (!p.n) return;
+    Polygon r;
+    r.n = 0;
+    r.center = p.center && (l.a + l.b <= l.c);
+    RationalVertex a = p.vs[p.n - 1];
+    WideInteger da = half_plane_residual(a, l);
+    for (int j = 0; j < p.n; j++) {
+        RationalVertex b = p.vs[j];
+        WideInteger db = half_plane_residual(b, l);
+        if ((da > 0) != (db > 0)) {
+            RationalVertex v = intersection(b.prev, l);
+            if (da > 0) v.prev = l;
+            r.vs[r.n++] = v;
+        }
+        if (db <= 0) r.vs[r.n++] = b;
+        a = b;
+        da = db;
+    }
+    assert(r.n < 27);
+    p = r;
+}
+
 // A,B are already lower bounds, C an upper. u,v are nonnegative. Componentwise
 // outward quantization makes the integer half-plane a superset.
-void boundclip(P &p,R A,R B,R C){if(!p.n)return;R s=max({1.,fabs(A),fabs(B),fabs(C)});I ai=I(floor(dn(dn(A/s)*LS))),bi=I(floor(dn(dn(B/s)*LS))),ci=I(ceil(up(up(C/s)*LS)));exactclip(p,{ai,bi,ci});}
-P original;void shapes(){original.n=4;original.center=true;original.vs[0]={0,0,1,{-1,0,0}};original.vs[1]={2,0,1,{0,-1,0}};original.vs[2]={2,3,1,{1,0,2}};original.vs[3]={0,3,1,{0,1,3}};exactclip(original,{-5,0,-1});exactclip(original,{5,0,9});for(auto [num,den]:array<pair<int,int>,2>{{{1,8},{8,1}}}){exactclip(original,{20*(den+num),-87*den,87*num});exactclip(original,{-87*(den+num),20*den,-20*num});}}
-struct Costs{I c[NW];bool ok;};
-void cpoint(Costs &t,const V &v){I a=norm(v.u-v.d),b=norm(v.v-v.d);for(int j=0;j<NW;j++){H w=(H(a)*weights[j]+H(b)*(1000-weights[j]))*CS/(H(1000)*v.d);if(w<t.c[j])t.c[j]=I(w);}}
-void pcost(P &p,Costs &t){if(!p.n)return;t.ok=true;if(p.center){fill(t.c,t.c+NW,0);return;}V a=p.vs[p.n-1];for(int j=0;j<p.n;j++){auto b=p.vs[j];cpoint(t,b);I au=a.u-a.d,bu=b.u-b.d,av=a.v-a.d,bv=b.v-b.d;if((au>0&&bu<0)||(au<0&&bu>0))cpoint(t,meet(b.prev,{1,0,1}));if((av>0&&bv<0)||(av<0&&bv>0))cpoint(t,meet(b.prev,{0,1,1}));a=b;}}
-struct Box{W a[6];int depth;};W k[6],K[6],rp[4],rm[4],rk[4],mk[4];W blank,censor,ec,kt;int nbin=5;bool rounded=false;double extra=1;
-void initmodel(){k[0]=con(21);k[1]=con(45);k[2]=con(23);k[3]=con(31);k[4]=frac(19,100);k[5]=con(18);K[0]=con(13);K[1]=con(17);K[2]=frac(39,10);K[3]=con(150);K[4]=con(55);K[5]=con(800);int pa[4]={1000,1000,820,360},ma[4]={10000,11620,9280,3810};for(int i=0;i<4;i++){int ep=rounded&&i?5:0,em=rounded&&i?5:0;rp[i]={frac(pa[i]-ep,1000).l,frac(pa[i]+ep,1000).h};rm[i]={frac(ma[i]-em,10000).l,frac(ma[i]+em,10000).h};if(i&&extra!=1){rp[i]={lo_div(rp[i].l,extra),hi_mul(rp[i].h,extra)};rm[i]={lo_div(rm[i].l,extra),hi_mul(rm[i].h,extra)};}rk[i]=divp(rp[i],k[i]);mk[i]=divp(rm[i],k[i]);}blank=frac(31,50);censor=divp(frac(1,500),blank);ec=divp(censor,k[4]);kt=frac(351,18400);}
-Costs row(int i,const Box &b,I ud,I vd,int bins){Costs t;t.ok=false;fill(t.c,t.c+NW,INT64_MAX/100);auto [x,y,p,q,h,a]=b.a;P base=original;exactclip(base,{-CS,0,ud-CS});exactclip(base,{CS,0,CS+ud});exactclip(base,{0,-CS,vd-CS});exactclip(base,{0,CS,CS+vd});
- if(i==2){boundclip(base,a.l,-1,0);boundclip(base,-a.h,1,0);}if(i==5){boundclip(base,-hi_mul(kt.h,a.h),1,0);pcost(base,t);return t;}
- if(i==4){R g=gg(hi_mul(censor.h,x.h),true);R slope=hi_mul(hi_mul(hi_mul(ec.h,K[i].h),q.h),g);boundclip(base,1,-slope,hi_mul(ec.h,p.h));pcost(base,t);return t;}
- R xpmin=lo_mul(rp[i].l,x.l),xpmax=hi_mul(rp[i].h,x.h),xmmin=lo_mul(rm[i].l,y.l),xmmax=hi_mul(rm[i].h,y.h);R fbase=max({blank.l,xpmin,xmmin});if(fbase>1)return t;R fl=fbase;for(int j=0;j<bins;j++){R fh=j+1==bins?1.:fbase+(1.-fbase)*R(j+1)/bins;assert(fh>=fl);R g0=gg(lo_div(xpmin,fh),false),g1=gg(hi_div(xpmax,fl),true),m0=gg(lo_div(xmmin,fh),false),m1=gg(hi_div(xmmax,fl),true);if(isinf(g0)||isinf(m0)){fl=fh;continue;}R pc=lo_div(rk[i].l,fh),mc=lo_mul(lo_div(mk[i].l,fh),h.l);P r=base;
- boundclip(r,-1,lo_mul(lo_mul(lo_mul(pc,K[i].l),q.l),g0),-lo_mul(pc,p.l));if(isfinite(g1)){pc=hi_div(rk[i].h,fl);boundclip(r,1,-hi_mul(hi_mul(hi_mul(pc,K[i].h),q.h),g1),hi_mul(pc,p.h));}
- boundclip(r,-1,lo_mul(lo_mul(mc,K[i].l),m0),-lo_mul(mc,80));if(isfinite(m1)){mc=hi_mul(hi_div(mk[i].h,fl),h.h);boundclip(r,1,-hi_mul(hi_mul(mc,K[i].h),m1),hi_mul(mc,80));}pcost(r,t);fl=fh;if(*max_element(t.c,t.c+NW)==0)break;}return t;
+void clip_outward(Polygon& p, Real A, Real B, Real C) {
+    if (!p.n) return;
+    Real s = max({1., fabs(A), fabs(B), fabs(C)});
+    Integer ai = Integer(floor(lower(lower(A / s) * line_units))), bi = Integer(floor(lower(lower(B / s) * line_units))), ci = Integer(ceil(upper(upper(C / s) * line_units)));
+    clip_exactly(p, {ai, bi, ci});
 }
-uint64_t pr[3]={};int prune(const Box &b){I uw[6],vw[6];fill(uw,uw+6,CS*4/5);fill(vw,vw+6,2*CS);int bin=nbin*(1+(b.depth>13?1:0)+(b.depth>25?2:0)+(b.depth>37?4:0)+(b.depth>50?8:0)+(b.depth>60?16:0));for(int it=0;it<2;it++){I tot[NW]={};Costs rows[6];for(int i:{5,4,2,0,3,1}){rows[i]=row(i,b,uw[i],vw[i],bin);if(!rows[i].ok)return 1;for(int j=0;j<NW;j++){tot[j]+=rows[i].c[j];if(H(tot[j])*1000>H(CS)*(2000-weights[j]*12/10))return 2;}}for(int i=0;i<6;i++){uw[i]=min(uw[i],CS*4/5-(tot[NW-1]-rows[i].c[NW-1]));vw[i]=min(vw[i],2*CS-(tot[0]-rows[i].c[0]));}}return 0;}
-int main(int argc,char**argv){rounded=argc>1&&string(argv[1])=="rounded";if(argc>2)extra=atof(argv[2]);if(argc>3)nbin=atoi(argv[3]);tables();shapes();initmodel();Box root={{{0,1},{0,1},{0,38},{0,16},{0,.5},{0,5}},0};vector<Box> stack{root};uint64_t nodes=0;int depth=0;while(!stack.empty()){Box b=stack.back();stack.pop_back();nodes++;depth=max(depth,b.depth);int res=prune(b);pr[res]++;if(res)continue;const R ww[]={1,1,1./18.,.5,4.,.45};int k=0;R win=-1;for(int i=0;i<6;i++){R w=ww[i]*(b.a[i].h-b.a[i].l);if(i==3)w=2*log((1+b.a[i].h)/(1+b.a[i].l));if(w>win){win=w;k=i;}}if(win<1e-6){printf("OPEN after %llu boxes",(unsigned long long)nodes);for(auto z:b.a)printf(" [%.9g,%.9g]",z.l,z.h);puts("");return 2;}R mid=(b.a[k].h+b.a[k].l)*.5;assert(b.a[k].l<mid&&mid<b.a[k].h);Box r=b;b.a[k].h=mid;r.a[k].l=mid;b.depth++;r.depth++;stack.push_back(r);stack.push_back(b);if(nodes%100000==0){printf("%llu depth %d stack %zu\n",(unsigned long long)nodes,depth,stack.size());fflush(stdout);}}
- printf("EXCLUDED %s ratio expansion = %.12g, nodes %llu, branches %llu, no row %llu, pool %llu, max depth %d, retained-fraction bins base %d\n",rounded?"rounded":"center",extra,(unsigned long long)nodes,(unsigned long long)pr[0],(unsigned long long)pr[1],(unsigned long long)pr[2],depth,nbin);}
+
+Polygon base_polygon;
+// Both source-window endpoints suffice because u(1+z)/(v+z) is monotone in z.
+void initialize_polygon() {
+    base_polygon.n = 4;
+    base_polygon.center = true;
+    base_polygon.vs[0] = {0, 0, 1, {-1, 0, 0}};
+    base_polygon.vs[1] = {2, 0, 1, {0, -1, 0}};
+    base_polygon.vs[2] = {2, 3, 1, {1, 0, 2}};
+    base_polygon.vs[3] = {0, 3, 1, {0, 1, 3}};
+    clip_exactly(base_polygon, {-5, 0, -1});
+    clip_exactly(base_polygon, {5, 0, 9});
+    for (auto [num, den] : array < pair < int, int > , 2 > {{{1, 8}, {8, 1}}}) {
+        clip_exactly(base_polygon, {20 * (den + num), -87 * den, 87 * num});
+        clip_exactly(base_polygon, {-87 * (den + num), 20 * den, -20 * num});
+    }
+}
+
+struct Costs {
+    Integer c[weight_count];
+    bool ok;
+};
+void include_vertex_costs(Costs& t, const RationalVertex& v) {
+    Integer a = absolute_integer(v.u - v.d), b = absolute_integer(v.v - v.d);
+    for (int j = 0; j < weight_count; j++) {
+        WideInteger w = (WideInteger(a) * weights[j] + WideInteger(b) * (1000 - weights[j])) * cost_units / (WideInteger(1000) * v.d);
+        if (w < t.c[j]) t.c[j] = Integer(w);
+    }
+}
+
+// A piecewise-linear absolute-value objective can attain its minimum at a polygon vertex,
+// a crossing with u=1 or v=1, or the point (1,1). All intersections use integer determinants.
+void include_polygon_costs(Polygon& p, Costs& t) {
+    if (!p.n) return;
+    t.ok = true;
+    if (p.center) {
+        fill(t.c, t.c + weight_count, 0);
+        return;
+    }
+    RationalVertex a = p.vs[p.n - 1];
+    for (int j = 0; j < p.n; j++) {
+        auto b = p.vs[j];
+        include_vertex_costs(t, b);
+        Integer au = a.u - a.d, bu = b.u - b.d, av = a.v - a.d, bv = b.v - b.d;
+        if ((au > 0 && bu < 0) || (au < 0 && bu > 0)) include_vertex_costs(t, intersection(b.prev, {1, 0, 1}));
+        if ((av > 0 && bv < 0) || (av < 0 && bv > 0)) include_vertex_costs(t, intersection(b.prev, {0, 1, 1}));
+        a = b;
+    }
+}
+
+struct Box {
+    Interval a[6];
+    int depth;
+};
+Interval k[6], K[6], patent_ratio[4], mizuno_ratio[4], patent_ratio_over_turnover[4], mizuno_ratio_over_turnover[4];
+Interval minimum_retention, censor, censor_over_turnover, historical_bound;
+int base_bins = 5;
+bool rounded = false, omit_mizuno_lrr = false, independent_q = false;
+double extra = 1;
+void initialize_model() {
+    k[0] = integer_interval(21);
+    k[1] = integer_interval(45);
+    k[2] = integer_interval(23);
+    k[3] = integer_interval(31);
+    k[4] = fraction_interval(19, 100);
+    k[5] = integer_interval(18);
+    K[0] = integer_interval(13);
+    K[1] = integer_interval(17);
+    K[2] = fraction_interval(39, 10);
+    K[3] = integer_interval(150);
+    K[4] = integer_interval(55);
+    K[5] = integer_interval(800);
+    int pa[4] = {1000, 1000, 820, 360}, ma[4] = {10000, 11620, 9280, 3810};
+    for (int i = 0; i < 4; i++) {
+        int ep = rounded && i ? 5 : 0, em = rounded && i ? 5 : 0;
+        patent_ratio[i] = {fraction_interval(pa[i] - ep, 1000).l, fraction_interval(pa[i] + ep, 1000).h};
+        mizuno_ratio[i] = {fraction_interval(ma[i] - em, 10000).l, fraction_interval(ma[i] + em, 10000).h};
+        if (i && extra != 1) {
+            patent_ratio[i] = {lower_quotient(patent_ratio[i].l, extra), upper_product(patent_ratio[i].h, extra)};
+            mizuno_ratio[i] = {lower_quotient(mizuno_ratio[i].l, extra), upper_product(mizuno_ratio[i].h, extra)};
+        }
+        patent_ratio_over_turnover[i] = divide_positive(patent_ratio[i], k[i]);
+        mizuno_ratio_over_turnover[i] = divide_positive(mizuno_ratio[i], k[i]);
+    }
+    minimum_retention = fraction_interval(31, 50);
+    censor = divide_positive(fraction_interval(1, 500), minimum_retention);
+    censor_over_turnover = divide_positive(censor, k[4]);
+    historical_bound = fraction_interval(351, 18400);
+}
+
+// Reporter order is QRR, LRR, LKR, VPR, EKK, LTR. The last row only contributes the
+// historical inequality v_T <= (5/262.108...) (v_K/u_K) u_T. The EKK row uses
+// E/Q <= .002, a conservative relaxation of the strict reported censor.
+Costs row(int i, const Box& b, Integer ud, Integer vd, int bins) {
+    Costs t;
+    t.ok = false;
+    fill(t.c, t.c + weight_count, INT64_MAX / 100);
+    auto [x, y, p, q, h, a] = b.a;
+    Polygon base = base_polygon;
+    clip_exactly(base, {-cost_units, 0, ud - cost_units});
+    clip_exactly(base, {cost_units, 0, cost_units + ud});
+    clip_exactly(base, {0, -cost_units, vd - cost_units});
+    clip_exactly(base, {0, cost_units, cost_units + vd});
+    if (i == 2) {
+        clip_outward(base, a.l, -1, 0);
+        clip_outward(base, -a.h, 1, 0);
+    }
+    if (i == 5) {
+        clip_outward(base, -upper_product(historical_bound.h, a.h), 1, 0);
+        include_polygon_costs(base, t);
+        return t;
+    }
+    if (i == 4) {
+        Real g = g_bound(upper_product(censor.h, x.h), true);
+        Real slope = upper_product(upper_product(upper_product(censor_over_turnover.h, K[i].h), q.h), g);
+        clip_outward(base, 1, -slope, upper_product(censor_over_turnover.h, p.h));
+        include_polygon_costs(base, t);
+        return t;
+    }
+    Real xpmin = lower_product(patent_ratio[i].l, x.l);
+    Real xpmax = upper_product(patent_ratio[i].h, x.h);
+    Real xmmin = lower_product(mizuno_ratio[i].l, y.l);
+    Real xmmax = upper_product(mizuno_ratio[i].h, y.h);
+    bool measure_mizuno = !(i == 1 && omit_mizuno_lrr);
+    // An unsplit reference bin allows the two panels to choose their fractions independently.
+    bool shared = !(i == 0 && independent_q);
+    Real fbase = shared ? max({minimum_retention.l, xpmin, measure_mizuno ? xmmin : 0.}) : minimum_retention.l;
+    if (!shared) bins = 1;
+    if (fbase > 1) return t;
+    Real fl = fbase;
+    for (int j = 0; j < bins; j++) {
+        Real fh = j + 1 == bins ? 1. : fbase + (1. - fbase) * Real(j + 1) / bins;
+        assert(fh >= fl);
+        Real g0 = g_bound(lower_quotient(xpmin, fh), false);
+        Real g1 = g_bound(upper_quotient(xpmax, fl), true);
+        Real m0 = g_bound(lower_quotient(xmmin, fh), false);
+        Real m1 = g_bound(upper_quotient(xmmax, fl), true);
+        if (isinf(g0) || (measure_mizuno && isinf(m0))) {
+            fl = fh;
+            continue;
+        }
+        Real pc = lower_quotient(patent_ratio_over_turnover[i].l, fh), mc = lower_product(lower_quotient(mizuno_ratio_over_turnover[i].l, fh), h.l);
+        Polygon r = base;
+        clip_outward(r, -1, lower_product(lower_product(lower_product(pc, K[i].l), q.l), g0), -lower_product(pc, p.l));
+        if (isfinite(g1)) {
+            pc = upper_quotient(patent_ratio_over_turnover[i].h, fl);
+            clip_outward(r, 1, -upper_product(upper_product(upper_product(pc, K[i].h), q.h), g1), upper_product(pc, p.h));
+        }
+        if (measure_mizuno) clip_outward(r, -1, lower_product(lower_product(mc, K[i].l), m0), -lower_product(mc, 80));
+        if (measure_mizuno && isfinite(m1)) {
+            mc = upper_product(upper_quotient(mizuno_ratio_over_turnover[i].h, fl), h.h);
+            clip_outward(r, 1, -upper_product(upper_product(mc, K[i].h), m1), upper_product(mc, 80));
+        }
+        include_polygon_costs(r, t);
+        fl = fh;
+        if (*max_element(t.c, t.c + weight_count) == 0) break;
+    }
+    return t;
+}
+
+uint64_t pruned_by_reason[3] = {};
+// The first pass bounds each reporter individually. The second deducts other reporters’
+// minimum turnover and KM displacements from each row’s available budget.
+int prune(const Box& b) {
+    Integer uw[6], vw[6];
+    fill(uw, uw + 6, cost_units * 4 / 5);
+    fill(vw, vw + 6, 2 * cost_units);
+    int bin = base_bins * (1 + (b.depth > 13 ? 1 : 0) + (b.depth > 25 ? 2 : 0) + (b.depth > 37 ? 4 : 0) + (b.depth > 50 ? 8 : 0) + (b.depth > 60 ? 16 : 0));
+    for (int it = 0; it < 2; it++) {
+        Integer tot[weight_count] = {};
+        Costs row_bounds[6];
+        for (int i : {5, 4, 2, 0, 3, 1}) {
+            row_bounds[i] = row(i, b, uw[i], vw[i], bin);
+            if (!row_bounds[i].ok) return 1;
+            for (int j = 0; j < weight_count; j++) {
+                tot[j] += row_bounds[i].c[j];
+                if (WideInteger(tot[j]) * 1000 > WideInteger(cost_units) * (2000 - weights[j] * 12 / 10)) return 2;
+            }
+        }
+        for (int i = 0; i < 6; i++) {
+            uw[i] = min(uw[i], cost_units * 4 / 5 - (tot[weight_count - 1] - row_bounds[i].c[weight_count - 1]));
+            vw[i] = min(vw[i], 2 * cost_units - (tot[0] - row_bounds[i].c[0]));
+        }
+    }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    if (argc < 2 || (string(argv[1]) != "center" && string(argv[1]) != "rounded")) {
+        fprintf(stderr, "Usage: %s center|rounded [factor [base_bins]] [--omit-mizuno-lrr] [--independent-q]\n", argv[0]);
+        return 1;
+    }
+    rounded = string(argv[1]) == "rounded";
+    int positional = 0;
+    for (int j = 2; j < argc; j++) {
+        string arg = argv[j];
+        if (arg == "--omit-mizuno-lrr") omit_mizuno_lrr = true;
+        else if (arg == "--independent-q") independent_q = true;
+        else if (positional == 0) {
+            char* end;
+            double parsed = strtod(argv[j], & end);
+            if (* end || !isfinite(parsed) || parsed < 1) {
+                fprintf(stderr, "The ratio expansion must be finite and at least one.\n");
+                return 1;
+            }
+            extra = parsed == 1 ? 1 : upper(parsed);
+            positional++;
+        } else if (positional == 1) {
+            char* end;
+            long parsed = strtol(argv[j], & end, 10);
+            if (* end || parsed < 1 || parsed > INT32_MAX / 32) {
+                fprintf(stderr, "Invalid retention subdivision count.\n");
+                return 1;
+            }
+            base_bins = int(parsed);
+            positional++;
+        } else {
+            fprintf(stderr, "Unexpected argument: %s\n", argv[j]);
+            return 1;
+        }
+    }
+    initialize_log_tables();
+    initialize_polygon();
+    initialize_model();
+    // v_T <= 25/262.108... v_K <= .287, hence v_Q or v_R >= .35 under the KM pool.
+    // Its integrated patent time bounds 1/H_P. The simple bound is 16 at the
+    // reported precision. Expand it when a user requests a much larger ratio interval.
+    Real inverse_patent_bound = max(16., upper_quotient(81., lower_product(lower_product(fraction_interval(35, 100).l, patent_ratio[1].l), 17.)));
+    if (!isfinite(inverse_patent_bound)) {
+        fprintf(stderr, "Ratio expansion overflows the finite enclosure.\n");
+        return 1;
+    }
+    Box root = {{{0, 1}, {0, 1}, {0, 38}, {0, inverse_patent_bound}, {0, .5}, {0, 5}}, 0};
+    vector<Box> stack{root};
+    uint64_t nodes = 0;
+    int depth = 0;
+    while (!stack.empty()) {
+        Box b = stack.back();
+        stack.pop_back();
+        nodes++;
+        depth = max(depth, b.depth);
+        int res = prune(b);
+        pruned_by_reason[res]++;
+        if (res) continue;
+        const Real split_weights[] = {1, 1, 1. / 18., .5, 4., .45};
+        int k = 0;
+        Real largest_width = -1;
+        for (int i = 0; i < 6; i++) {
+            Real w = split_weights[i] * (b.a[i].h - b.a[i].l);
+            if (i == 3) w = 2 * log((1 + b.a[i].h) / (1 + b.a[i].l));
+            if (w > largest_width) {
+                largest_width = w;
+                k = i;
+            }
+        }
+        if (largest_width < 1e-6) {
+            printf("OPEN after %llu boxes", (unsigned long long) nodes);
+            for (auto z : b.a) printf(" [%.9g,%.9g]", z.l, z.h);
+            puts("");
+            return 2;
+        }
+        Real mid = (b.a[k].h + b.a[k].l) * .5;
+        assert(b.a[k].l < mid && mid < b.a[k].h);
+        Box r = b;
+        b.a[k].h = mid;
+        r.a[k].l = mid;
+        b.depth++;
+        r.depth++;
+        stack.push_back(r);
+        stack.push_back(b);
+        if (nodes % 100000 == 0) {
+            printf("%llu depth %d stack %zu\n", (unsigned long long) nodes, depth, stack.size());
+            fflush(stdout);
+        }
+    }
+    printf("EXCLUDED %s ratio expansion = %.12g, nodes %llu, branches %llu, no row %llu, pool %llu, max depth %d, retained-fraction bins base %d\n", rounded ? "rounded" : "center", extra, (unsigned long long) nodes, (unsigned long long) pruned_by_reason[0], (unsigned long long) pruned_by_reason[1], (unsigned long long) pruned_by_reason[2], depth, base_bins);
+    if (omit_mizuno_lrr) puts("Mizuno LRR omitted.");
+    if (independent_q) puts("Independent QRR reference retention in the two preparations.");
+    return 0;
+}
+
