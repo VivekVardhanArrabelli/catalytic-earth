@@ -1,5 +1,5 @@
 {
-  "active_run_id": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261208T031340Z",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "main",
-    "repository_commit": "3021a8eefe90f2c43903aa5ce250dcc51f3c11fa",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 16,
-    "heartbeat_at": "2026-12-08T03:13:40.754Z",
-    "lease_expires_at": "2026-12-08T03:28:40.754Z",
-    "owner": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261208T031340754Z:dcc66ce1a4aa38fb9acec1ab57b"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
