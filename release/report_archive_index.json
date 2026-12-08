@@ -7,7 +7,7 @@
     "undated": 80
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "1eca54d257174167cd874f82f8507dcd141d69c16d5ddfc1d465959ffe2140a1",
+  "git_index_sha256": "85805d72e4abaf7ced58177ea6c815f13ae7e1fdeb3adaf90d51765b9d17b5b5",
   "logical_bytes": 10736934,
   "member_count": 1353,
   "members": [
@@ -8130,7 +8130,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "29c378f4975c6276daf7cea4a1f9d15e3673b376610aaf051420e10e28d93afe",
+  "membership_sha256": "1dbad122d6155bd6f0e150e39539f9a407916c803ca569803376b11006b6df38",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
