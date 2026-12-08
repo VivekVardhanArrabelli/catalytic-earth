@@ -7,8 +7,8 @@
     "undated": 80
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "1fe0d8ba08ba4a14d9891abc16592a8e94c34849d5e92f78d08a9f0a106c6963",
-  "logical_bytes": 10876773,
+  "git_index_sha256": "63cceb533fdb8eff213f8927a074ccee9efe502b77c0a1a0d9e755edf0f46d08",
+  "logical_bytes": 10879241,
   "member_count": 1353,
   "members": [
     {
@@ -4045,8 +4045,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2215122,
-      "git_object_id": "c950bcb9d4a9c952cde8f3b7b7175261cfa49800",
+      "bytes": 2217590,
+      "git_object_id": "f7a174944e9cff0250f4a0795eecb76601fa59d7",
       "path": "work/handoff.md"
     },
     {
@@ -8130,7 +8130,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "8676d5a0510c2f36d56e570d7fba7fa47a83a85e1306ed84378e7ef5b4ef1179",
+  "membership_sha256": "1d12977e7e72bd2f434945e4bdb6416dc1bc0bb4be966cca979fbfdbd2fbbf92",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
