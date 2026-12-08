@@ -27,15 +27,26 @@ fluorogenic substrates (268-fold). Their turnover numbers are 23 and
 of our prediction while leaving its magnitude on an Arg–Ser peptide bond
 unmeasured. [Original table, p. 925](https://brennerlab.net/files/brenner92.pdf#page=4).
 
-**Next biological decision.** How much confidence should the fluorogenic
-reporters give us about a Lys preference on a peptide bond? Compare the
-P2 substitutions actually shared by Bevan Figure 4A and 4B, each relative to
-the Lys control in its own panel. Keep replicate labels and differing flanks
-visible. A reversal or unresolved ordering would limit transfer between these
-assays. Agreement on shared residues would still leave threonine unmeasured
-in panel B. A matched Lys/Thr peptide-bond row in the original Rockwell
-table, if accessible, would bear more directly on our choice. Record the
-exact row and bond before carrying a quantitative ratio forward.
+**Does the preference carry across reporters?** For the four P2 residues
+shared between panels, the plotted efficiencies rank Lys > Arg > Pro >
+norleucine on MCA substrates and Arg > Lys > Pro > norleucine on internally
+quenched peptides. Each panel uses its own Lys control. Both Arg points
+in panel A come from different synthetic substrates and fall below Lys.
+Arg sits just above Lys in panel B, with no pointwise uncertainty shown.
+The M labels refer to methionine in the mating assay and norleucine in
+the purified-enzyme assay. The plotted change at the top and the absence
+of Thr in panel B leave a quantitative preference for our pair unsupported.
+[Bevan et al., Figure 4 and caption](https://brennerlab.net/files/bevan98.pdf#page=5).
+
+**Next biological decision.** Does purified yeast Kex2 cleave an Arg–Ser
+peptide bond fast enough to keep it as the experimental baseline for this
+pair? Both chosen peptides have Ser immediately after the cut. The published
+internally quenched reporter in Figure 4B has Glu there. Look for a measured
+rate on an Arg–Ser bond in a cell-free synthetic peptide with unmodified
+yeast Kex2. Prefer a matched comparison with Arg–Glu or an absolute rate
+with stated units and flanking residues. This can inform target activity
+while the rate ratio for the chosen pair awaits measurement. Record a
+genuine data gap once if the available measurements cannot answer it.
 
 **Readout for the fixed pair.** Compare the initial formation rates of the two
 distinct N-terminal products in one mixture, in molar units, and retain the
