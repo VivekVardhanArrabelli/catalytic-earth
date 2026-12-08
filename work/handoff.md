@@ -38,15 +38,26 @@ the purified-enzyme assay. The plotted change at the top and the absence
 of Thr in panel B leave a quantitative preference for our pair unsupported.
 [Bevan et al., Figure 4 and caption](https://brennerlab.net/files/bevan98.pdf#page=5).
 
-**Next biological decision.** Does purified yeast Kex2 cleave an Arg–Ser
-peptide bond fast enough to keep it as the experimental baseline for this
-pair? Both chosen peptides have Ser immediately after the cut. The published
-internally quenched reporter in Figure 4B has Glu there. Look for a measured
-rate on an Arg–Ser bond in a cell-free synthetic peptide with unmodified
-yeast Kex2. Prefer a matched comparison with Arg–Glu or an absolute rate
-with stated units and flanking residues. This can inform target activity
-while the rate ratio for the chosen pair awaits measurement. Record a
-genuine data gap once if the available measurements cannot answer it.
+**Measured Arg–Ser cleavage.** A 2016 study used a purified, soluble,
+C-terminally truncated yeast Kex2. In its labeled YKR↓XAD reporter, the
+P1′ Ser row (#31) gives a turnover of 2.7 s⁻¹ and a catalytic efficiency of
+1.286 × 10⁶ M⁻¹ s⁻¹. The matched Glu row (#7) gives 5.1 s⁻¹ and
+8.50 × 10⁶ M⁻¹ s⁻¹. This provides direct evidence that soluble Kex2 can
+cut Arg–Ser and keeps it as the baseline. The reporter has Tyr at P3 and Lys
+at P2. Our peptides have Ser at P3 and differ at P2. Table 6 has no P3-Ser
+entry. The 6.6-fold Glu/Ser efficiency difference describes a change at P1′,
+a position that is identical in the two chosen peptides. [Study and DOI](https://doi.org/10.1016/j.biochi.2016.10.003)
+· [Accepted manuscript, Table 3 and enzyme methods](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease).
+
+**Next biological decision.** Can the published evidence bound the fivefold
+preference when P2 is changed from Lys to Thr on a shared Arg–Ser
+background? Give priority to an existing matched cell-free measurement on
+synthetic peptides. If the source rows are on different backgrounds,
+determine whether any lower bound follows without assuming that the two
+residue effects are independent. Evidence for recognizing the bond and for
+selecting between substrates answers two different questions. If the
+selectivity remains unidentified, carry forward the specific missing
+mixed-peptide measurement.
 
 **Readout for the fixed pair.** Compare the initial formation rates of the two
 distinct N-terminal products in one mixture, in molar units, and retain the
