@@ -310,6 +310,30 @@ On the same two reporters, increasing pH from 7 to 8 changed the zero-added-K hi
 
 PR #159 merged at 03904980c768594d0bc7ba6ecbc4ac52a88e6a8e. The preceding slot was scheduled at 10:11:00 Chicago, started at 10:11:44 and was flagged failed at 10:41:48. The reviewer inspected the retained pH marker table, calculation scripts and source images; the prior terminal commit at 11:01:44 contains the outputs of its named lead, reviewer and pH analyst. Individual worker finish timestamps and independent serving settings are unavailable. This slot began at 11:08:15 for 11:11. Run 20261208T170815Z-ph, epoch 22, branch codex/kex2-ph-holdout-dec08. Scientific lead /root/science read the pH 7.5 and 8.5 markers; reviewer /root/review checked the prior outputs and the dilute/high-substrate transfer; /root/calibration checked assay methods and turnover calibration. Each explicitly accepted gpt-6.2-astra with max reasoning and returned source observations. These are the worker IDs exposed by this session. Next hold whole pH levels out of each salt-response fit and test whether the fivefold signal crossings are predictable. Preserve earlier searches and the missing fixed-pair molar assay. Ownership stays active.
 
+**Whole-pH validation on Antunes Fig. 4.** The lead identified 97/104 possible marker centers in the four FRET panels. Each cell gives initial fluorescence slopes without/with 5 mM KCl, rounded to the nearest UAF/min. A dot denotes an inseparable or missing center; a rounded zero can denote a small positive center. Source image SHA-256 8b73a7547025c0d31438fa8b4846a61b292d13566120d5c767534b1e9288bf89. [Original figure](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr4_lrg.jpg).
+
+| pH | EAD | DAD | EHD | EAS |
+| --- | --- | --- | --- | --- |
+| 4.0 | 7/· | ·/1 | ·/1 | ·/2 |
+| 4.5 | 10/38 | 0/13 | ·/1 | 41/2 |
+| 5.0 | 38/108 | 15/23 | 7/1 | 113/57 |
+| 5.5 | 143/284 | 60/80 | 55/29 | 278/168 |
+| 6.0 | 319/460 | 115/141 | 150/55 | 432/388 |
+| 6.5 | 460/636 | 157/161 | 277/167 | 663/583 |
+| 7.0 | 636/812 | 231/204 | 343/320 | 746/939 |
+| 7.5 | 742/882 | 240/185 | 414/442 | 636/1015 |
+| 8.0 | 689/847 | 239/141 | 431/552 | 443/828 |
+| 8.5 | 565/706 | 181/97 | 359/469 | 277/443 |
+| 9.0 | 355/460 | 139/47 | ·/233 | 113/223 |
+| 9.5 | 179/231 | 74/17 | 139/156 | 46/58 |
+| 10.0 | 73/53 | 19/0 | 53/40 | ·/2 |
+
+Exclude an entire pH across every panel and salt state in each fold. Fit A/(1+10^(a−pH)+10^(pH−b)) in raw signal units. Each salt state has its own amplitude. Shared a,b across salts give constant gain; separate a,b allow different shapes. Score pair ratios only when all four observed signals exceed 2% of their panels' full scales (1000/260/600/1100 respectively). Across 55 pair–pH contrasts, mean absolute error for the log₂ change in pair ratio with KCl was 0.814 for constant gain and 0.356 for separate shapes. These models recovered 37 and 49 directions respectively. A crossing changes the fivefold preference class (first ≥5×, neither, or second ≥5×). Constant gain recovered 5/11 with 4 false positives; separate shapes recovered 11/11 with 6 false positives. On 43 contrasts bracketed by training observations, interpolating log no-K signal and log potassium gain independently cost 0.226, compared with 0.273 for shifted fits and 0.703 for constant gain. Interpolation recovered 6/7 crossings with 2 false positives; shifted fits recovered 7/7 with 5. The comparisons reuse the same four panels. They are internal predictions on published observations, not independent biological replications.
+
+At pH 5, EAS/DAD fell from 7.37 to 2.51 with KCl, opposite to the crossings at 7.5 and 8. The potassium multiplier at 8 divided by that at 5 is about 9.31. All three crossings also hold on a molar scale only under additional yield assumptions. If q = net signal per mole EAS/net signal per mole DAD stays constant over these pHs and salts, the three together require approximately 0.529 < q ≤ 1.097. Requiring all three to hold even with independently displaced centers of ±2 pixels narrows the interval to about 0.542 < q ≤ 1.090. These are sensitivity calculations. Neither q nor trial-level variability was measured here. At ±5% per slope, the 7.5 crossing becomes ambiguous while those at 5 and 8 persist.
+
+Coordinator 6b18398d-eb44-83ea-9834-bbc8b4a02182, lead 6b183a42-cff4-83ea-b285-3798ff719180, reviewer 6b1839c4-72f4-83ea-869c-dbca27822183, calibration analyst 6b183a4d-87b4-83ea-a323-c4f42f6be194. Intermediate checkpoint under epoch 22. Next withhold the adjacent pH 7.5/8 block and test transfer when an entire reporter's +K series is withheld. Both fixed-pair slopes stay unmeasured.
+
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
