@@ -1,47 +1,68 @@
 # Handoff
 
 <!-- current-research-handoff:start -->
-## Current research handoff — TEV censoring endpoint corrected, 2026-10-09
+## Current research handoff — Kex2 actual-peptide analog constrains direction, not the fixed-pair benchmark, 2026-12-07
 
-- **Run/continuity:** cloud automation run
-  `automation-6ac8bd9adeb8819096b82a61101ea18a-20261009T210325Z`, shared-control
-  epoch 13, from merged main `92b10a2ca22b682773df7a3a0d431a7e24db0764`.
-  The PR #152 3-by-3 minimality result, stopped public-panel route and all frozen
-  evidence were preserved. No subagent was needed for this bounded mathematical
-  audit; same-model review is not independent review.
-- **Question and defect:** can a finite set of calibrated nondetections supply a
-  finite `kcat/Km` upper bound for the proposed censored interaction? No. For any
-  efficiency `e`, choose sufficiently small `Km` and `kcat=e*Km`; then every
-  finite positive-substrate rate can remain below its detection limit while
-  `e` is arbitrarily large. A censored nonlinear fit cannot manufacture the
-  missing low-substrate-slope information.
-- **Supported correction:** do not execute the censored `log(kcat/Km)` success
-  rule in PR #152 as written. Either require identifiable efficiencies for all
-  four primary cells, making an unbounded nondetection inconclusive, or freeze a
-  common-condition fixed-interval intended-product amount per enzyme as the censorable primary
-  endpoint and retain efficiency secondarily. For rectangular cell intervals,
-  the exact contrast is `[LAA+LBB-UAB-UBA, UAA+UBB-LAB-LBA]`; detected diagonals
-  plus finite off-diagonal rate upper bounds can therefore resolve a positive
-  crossed preference without encoding zero.
-- **Preserved result/limits:** the complete 3-by-3 layout, parent/native controls,
-  exact constructs, product-verified bonds, complete blocks and frozen score
-  direction remain valid. A fixed-interval result would establish only product
-  discrimination under that assay condition, not a universal catalytic-
-  efficiency interaction or full-protein specificity; the prior five-block
-  power number does not transfer to the changed endpoint. Evidence:
-  `tev_censoring_identifiability.json`; executable witness:
-  `src/catalytic_earth/tev_censoring_identifiability.py`. No source requests or
-  bytes were consumed.
-- **Next consequential action/dependency:** candidate identity and scoring remain
-  deliberately unexecuted. If a laboratory route becomes separately authorized,
-  validate its dynamic range and choose endpoint option A or B before selecting
-  PA/PB/A/B. Without that route, keep the panel external and choose a different
-  independent Problem 8 question; do not assume a `Km` floor or resume public-
-  matrix hunting.
-- **Boundaries:** no model, scorer, training, paid compute, provider mutation,
-  separately billed API, lab order or outreach. Prime remains disabled; USD 8
-  per job and USD 50 per Chicago month are unchanged. Protected registries and
-  prior outcomes remain frozen.
+- **Run/continuity and decision:** cloud automation run
+  `automation-6ac8bd9adeb8819096b82a61101ea18a-20261208T031340Z`,
+  shared-control epoch 16, from merged main
+  `b57b63b4aae4684d921fcbe23bb1401056af1b88`. The peptide decision was whether
+  an actual-peptide-bond measurement changes the fixed-pair choice
+  `GASLSKR↓SAGTLE` over `GASLSTR↓SAGTLE`, or whether the proposed fivefold
+  initial-rate benchmark remains wholly unmeasured. The previous recorded run
+  contained only a stale-reservation blocker; the control branch was found idle
+  after a separately verified recovery, with no scientific result to inherit.
+- **Measured fluorogenic-amide analog (not the fixed pair):** Brenner & Fuller,
+  PMID 1736307, Table 3 rows 2 and 8 report `kcat/Km` values
+  5,900,000 and 22,000 M^-1 s^-1 for the matched P2 Lys-Arg and Thr-Arg
+  peptidyl-MCA substrates: a `5900000/22000 = 268.18` efficiency preference.
+  Their turnovers are 23 and 18 s^-1, only `23/18 = 1.28`; the large
+  efficiency ratio therefore is not a 268-fold turnover or initial-rate result
+  at arbitrary substrate concentration.
+- **Measured actual-peptide-bond analog (not the fixed pair):** Rockwell et al.,
+  PMID 9048578, used an internally quenched series
+  `Arg-GlE-Nle-Tyr-Xaa-Arg↓Glu-Ala-Glu-Ala-LyD-Arg`, changing P2 `Xaa`
+  while hydrolyzing the Arg-Glu peptide bond. Bevan et al., PMID 9724712,
+  Figure 4B republishes these purified soluble-Kex2 `kcat/Km` ratios normalized
+  to P2 Lys. A conservative log-plot transcription places P2 Thr at about
+  0.15–0.20 of Lys, i.e. an approximately 5–7-fold Lys/Thr catalytic-efficiency
+  preference. This plot-read interval, not a raw table refit, is retained as its
+  uncertainty. Figure 4 identifies the construct and source explicitly; the
+  Rockwell abstract independently confirms that this internally quenched set
+  measures cleavage at an actual peptide bond and that peptide-bond and MCA
+  positional specificity were broadly comparable.
+- **Interpretation and contrary evidence:** the actual-bond analog supports the
+  direction `Lys-Arg > Thr-Arg` and makes a roughly fivefold efficiency effect
+  plausible, but it sharply tempers the 268-fold MCA analogy. Thr-Arg remained
+  a good Kex2 site (Bevan ranks it third at P2), and the analog differs from the
+  fixed pair at P3 (Tyr versus Ser), P1' (Glu versus Ser), both flanks and the
+  reporter groups. No exact-pair measurement was found in the repository or an
+  exact-sequence primary-source search. Thus the biological prediction remains:
+  unmodified baker's-yeast Kex2 favors `GASLSKR↓SAGTLE`; the quantitative
+  fivefold **initial intended-product rate** criterion remains an unmeasured
+  hypothesis for this pair.
+- **Endpoint limitation:** an efficiency ratio equals the equal-concentration
+  initial-rate ratio only in the common low-substrate regime
+  (`[S] << Km` for both). In general,
+  `vK/vT=(eK/eT)*(1+[S]/KmT)/(1+[S]/KmK)`; neither the MCA ratio nor Figure 4B
+  alone fixes the requested initial-rate ratio. A fixed-interval product amount
+  would be a third, condition-specific estimand and must not be relabeled.
+- **Next biological decision / quiet stop:** additional modeling cannot resolve
+  the benchmark. Resume only when owner-supplied or published cell-free data
+  measure both exact, unmodified peptides with the same unmodified laboratory
+  Kex2 preparation. The decisive record needs equal starting concentrations and
+  enzyme, a verified linear initial interval, intended Arg-Ser product identity
+  by LC-MS/HPLC (or an equivalently bond-specific method), and either both
+  `Km` values or substrate concentrations low relative to both `Km` values.
+  Evaluate `v0(KR)/v0(TR) >= 5` exactly as preregistered, including a miss.
+  Until such data appear, perform only a quiet evidence check; do not add model
+  complexity, enzyme design, cell work, quantum chemistry, purchases or outreach.
+- **Sources/boundaries:** Brenner & Fuller DOI 10.1073/pnas.89.3.922; Rockwell
+  et al. DOI 10.1021/bi961779l; Bevan et al. DOI
+  10.1073/pnas.95.18.10384, especially Figure 4B and its caption. No paid
+  compute, model scoring, enzyme sequence generation, wet work, order or
+  outreach. PRs #139 and #153 remain preserved constraints rather than evidence
+  of cleavage for this pair.
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
