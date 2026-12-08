@@ -8,6 +8,12 @@
  * --omit-mizuno-lrr withholds the Mizuno LRR row; all patent rows remain.
  * --independent-q allows the QRR retained fraction to differ by preparation.
  * All nonreference rows still use a shared retention bin across preparations.
+ * --shared-product-blank instead tests one product-equivalent concentration B_i
+ * per reporter in both panels. --fixed-80 sets both panel doses to 80 µM.
+ * In additive mode only, the seventh coordinate is the ratio of the smaller
+ * net reference amount to the larger. The two possible amount orders form
+ * separate root boxes. The unmeasured Mizuno EKK offset cap may be dropped
+ * for exclusion, so every reported exclusion also holds with that cap present.
  *
  * The six box coordinates are the net reference conversion in the patent
  * and Mizuno panels (x,y), S_p/H_p, 1/H_p, 1/H_m, and v_K/u_K. Here H
@@ -255,9 +261,11 @@ void include_polygon_costs(Polygon& p, Costs& t) {
 }
 
 struct Box {
-    Interval a[6];
+    Interval a[7];
     int depth;
+    int patent_smaller;
 };
+bool fixed80 = false, additive = false;
 Interval k[6], K[6], patent_ratio[4], mizuno_ratio[4], patent_ratio_over_turnover[4], mizuno_ratio_over_turnover[4];
 Interval minimum_retention, censor, censor_over_turnover, historical_bound;
 int base_bins = 5;
@@ -301,7 +309,7 @@ Costs row(int i, const Box& b, Integer ud, Integer vd, int bins) {
     Costs t;
     t.ok = false;
     fill(t.c, t.c + weight_count, INT64_MAX / 100);
-    auto [x, y, p, q, h, a] = b.a;
+    auto [x, y, p, q, h, a, scale] = b.a;
     Polygon base = base_polygon;
     clip_exactly(base, {-cost_units, 0, ud - cost_units});
     clip_exactly(base, {cost_units, 0, cost_units + ud});
@@ -321,6 +329,38 @@ Costs row(int i, const Box& b, Integer ud, Integer vd, int bins) {
         Real slope = upper_product(upper_product(upper_product(censor_over_turnover.h, K[i].h), q.h), g);
         clip_outward(base, 1, -slope, upper_product(censor_over_turnover.h, p.h));
         include_polygon_costs(base, t);
+        return t;
+    }
+    if (additive) {
+        // B_i is divided by the smaller net Q product concentration. One coefficient
+        // converting this shared amount to a panel-relative correction is one; the
+        // other coefficient is the common smaller/larger net Q amount ratio.
+        Interval pa = b.patent_smaller ? integer_interval(1) : scale, ma = b.patent_smaller ? scale : integer_interval(1);
+        Real cap = fraction_interval(19, 31).h, maxz = upper_product(cap, b.patent_smaller ? patent_ratio[i].h : mizuno_ratio[i].h);
+        Real zl = 0;
+        for (int j = 0; j < bins; j++) {
+            Real zh = (j + 1 == bins) ? maxz : maxz * Real(j + 1) / bins;
+            Real pl = max(0., lower(patent_ratio[i].l + lower_product(pa.l, zl))), ph = min(upper(patent_ratio[i].h + upper_product(pa.h, zh)), upper_quotient(patent_ratio[i].h, minimum_retention.l));
+            Real ml = max(0., lower(mizuno_ratio[i].l + lower_product(ma.l, zl))), mh = min(upper(mizuno_ratio[i].h + upper_product(ma.h, zh)), upper_quotient(mizuno_ratio[i].h, minimum_retention.l));
+            zl = zh;
+            if (pl > ph || ml > mh) continue;
+            Real g0 = g_bound(lower_product(pl, x.l), false), g1 = g_bound(upper_product(ph, x.h), true), m0 = g_bound(lower_product(ml, y.l), false), m1 = g_bound(upper_product(mh, y.h), true);
+            if (isinf(g0) || isinf(m0)) continue;
+            Real pc = lower_quotient(pl, k[i].h), mc = lower_product(lower_quotient(ml, k[i].h), h.l);
+            Polygon r = base;
+            clip_outward(r, -1, lower_product(lower_product(lower_product(pc, K[i].l), q.l), g0), -lower_product(pc, p.l));
+            if (isfinite(g1)) {
+                pc = upper_quotient(ph, k[i].l);
+                clip_outward(r, 1, -upper_product(upper_product(upper_product(pc, K[i].h), q.h), g1), upper_product(pc, p.h));
+            }
+            clip_outward(r, -1, lower_product(lower_product(mc, K[i].l), m0), -lower_product(mc, 80));
+            if (isfinite(m1)) {
+                mc = upper_product(upper_quotient(mh, k[i].l), h.h);
+                clip_outward(r, 1, -upper_product(upper_product(mc, K[i].h), m1), upper_product(mc, 80));
+            }
+            include_polygon_costs(r, t);
+            if (*max_element(t.c, t.c + weight_count) == 0) break;
+        }
         return t;
     }
     Real xpmin = lower_product(patent_ratio[i].l, x.l);
@@ -391,9 +431,62 @@ int prune(const Box& b) {
     return 0;
 }
 
+bool narrow(Interval & a, Real low, Real high) {
+    a.l = max(a.l, low);
+    a.h = min(a.h, high);
+    return a.h < a.l;
+}
+
+// Contract both sides of an equality of nonnegative products; every arithmetic
+// bound is directed outward. Zero lower endpoints leave the corresponding upper open.
+bool same_product(vector < Interval * > A, vector < Interval * > B) {
+    Interval l = integer_interval(1), r = integer_interval(1);
+    for (auto v : A) l = mul(l, * v);
+    for (auto v : B) r = mul(r, * v);
+    if (l.h < r.l || r.h < l.l) return false;
+    for (int dir = 0; dir < 2; dir++) {
+        auto & zs = dir ? B : A;
+        Interval target = dir ? l : r;
+        for (size_t i = 0; i < zs.size(); i++) {
+            Interval rest = integer_interval(1);
+            for (size_t j = 0; j < zs.size(); j++) if (i != j) rest = mul(rest, * zs[j]);
+            Real lo = rest.h > 0 ? lower_quotient(target.l, rest.h) : 0, hi = rest.l > 0 ? upper_quotient(target.h, rest.l) : inf;
+            if (narrow(* zs[i], lo, hi)) return false;
+        }
+    }
+    return true;
+}
+
+// In additive mode the net reference concentrations are n_P = S_P*x and
+// n_M = 80*y.  Their order determines which scaled reporter offset is shared.
+bool contract(Box & b) {
+    if (!additive) {
+        if (fixed80) b.a[3] = divide_positive(b.a[2], integer_interval(80));
+        return true;
+    }
+    auto & a = b.a;
+    Interval eighty = integer_interval(80);
+    for (int z = 0; z < 2; z++) {
+        if (fixed80) {
+            a[3] = divide_positive(a[2], eighty);
+            if (b.patent_smaller) {
+                if (!same_product({ & a[0]}, { & a[6], & a[1]})) return false;
+            } else {
+                for (int i = 0; i < 4; i++) a[6].h = min(a[6].h, upper_quotient(patent_ratio[i].h, mizuno_ratio[i].l));
+                if (!same_product({ & a[1]}, { & a[6], & a[0]})) return false;
+            }
+        } else if (b.patent_smaller) {
+            if (!same_product({ & a[2], & a[0]}, { & a[6], & eighty, & a[3], & a[1]})) return false;
+        } else {
+            if (!same_product({ & eighty, & a[3], & a[1]}, { & a[6], & a[2], & a[0]})) return false;
+        }
+    }
+    return true;
+}
+
 int main(int argc, char** argv) {
     if (argc < 2 || (string(argv[1]) != "center" && string(argv[1]) != "rounded")) {
-        fprintf(stderr, "Usage: %s center|rounded [factor [base_bins]] [--omit-mizuno-lrr] [--independent-q]\n", argv[0]);
+        fprintf(stderr, "Usage: %s center|rounded [factor [base_bins]] [--omit-mizuno-lrr] [--independent-q] [--shared-product-blank] [--fixed-80]\n", argv[0]);
         return 1;
     }
     rounded = string(argv[1]) == "rounded";
@@ -402,6 +495,8 @@ int main(int argc, char** argv) {
         string arg = argv[j];
         if (arg == "--omit-mizuno-lrr") omit_mizuno_lrr = true;
         else if (arg == "--independent-q") independent_q = true;
+        else if (arg == "--shared-product-blank") additive = true;
+        else if (arg == "--fixed-80") fixed80 = true;
         else if (positional == 0) {
             char* end;
             double parsed = strtod(argv[j], & end);
@@ -425,6 +520,10 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
+    if (additive && (independent_q || omit_mizuno_lrr)) {
+        fprintf(stderr, "The shared-product-blank mode compares all four quantified rows with common offsets.\n");
+        return 1;
+    }
     initialize_log_tables();
     initialize_polygon();
     initialize_model();
@@ -436,22 +535,31 @@ int main(int argc, char** argv) {
         fprintf(stderr, "Ratio expansion overflows the finite enclosure.\n");
         return 1;
     }
-    Box root = {{{0, 1}, {0, 1}, {0, 38}, {0, inverse_patent_bound}, {0, .5}, {0, 5}}, 0};
+    Box root = {{{0, 1}, {0, 1}, {0, 38}, {0, inverse_patent_bound}, {0, .5}, {0, 5}, {0, additive ? 1. : 0.}}, 0, 0};
     vector<Box> stack{root};
-    uint64_t nodes = 0;
+    if (additive) {
+        root.patent_smaller = 1;
+        stack.push_back(root);
+    }
+    uint64_t nodes = 0, products = 0;
     int depth = 0;
     while (!stack.empty()) {
         Box b = stack.back();
         stack.pop_back();
         nodes++;
         depth = max(depth, b.depth);
+        if (!contract(b)) {
+            products++;
+            continue;
+        }
         int res = prune(b);
         pruned_by_reason[res]++;
         if (res) continue;
-        const Real split_weights[] = {1, 1, 1. / 18., .5, 4., .45};
+        const Real split_weights[] = {1, 1, 1. / 18., .5, 4., .45, 1.};
         int k = 0;
         Real largest_width = -1;
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 7; i++) {
+            if (fixed80 && i == 3) continue;
             Real w = split_weights[i] * (b.a[i].h - b.a[i].l);
             if (i == 3) w = 2 * log((1 + b.a[i].h) / (1 + b.a[i].l));
             if (w > largest_width) {
@@ -480,6 +588,8 @@ int main(int argc, char** argv) {
         }
     }
     printf("EXCLUDED %s ratio expansion = %.12g, nodes %llu, branches %llu, no row %llu, pool %llu, max depth %d, retained-fraction bins base %d\n", rounded ? "rounded" : "center", extra, (unsigned long long) nodes, (unsigned long long) pruned_by_reason[0], (unsigned long long) pruned_by_reason[1], (unsigned long long) pruned_by_reason[2], depth, base_bins);
+    if (additive) printf("Shared additive offsets; %s dose; %llu product-inconsistent.\n", fixed80 ? "fixed 80" : "free", (unsigned long long) products);
+    if (fixed80 && !additive) puts("Both doses fixed at 80 uM.");
     if (omit_mizuno_lrr) puts("Mizuno LRR omitted.");
     if (independent_q) puts("Independent QRR reference retention in the two preparations.");
     return 0;
