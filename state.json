@@ -1,5 +1,5 @@
 {
-  "active_run_id": "dec08-1411-tyr-extension",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-tyr-extension-dec08",
-    "repository_commit": "5eb52d40912bad7e77a7b31115600c5df9fced2e",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 25,
-    "heartbeat_at": "2026-12-08T21:06:30Z",
-    "lease_expires_at": "2026-12-08T21:21:30Z",
-    "owner": "14h11:e72e3cb9-f3cc-832a-8993-4c37eb74d611"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
