@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-ph-holdout-dec08",
+    "repository_commit": "afbf026703cc26725e50dac74047c891dad78161",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 22,
