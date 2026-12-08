@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-held-position-dec08",
+    "repository_commit": "02548c67d2f08fdb23b7003afa6f56d8b0185ef5",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 24,
