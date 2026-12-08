@@ -60,6 +60,23 @@ list of cleavage products supplies no rate bound. If a matched result is
 unavailable, the specific missing evidence is initial intended-product
 formation for each of the two fixed peptides together.
 
+**Follow-up on matched peptide-bond data.** The coauthors' later Table II,
+set A, lists the Tyr–X–Arg↓Glu reporter series with seven P2 residues
+including Lys. Thr is absent. Its kinetic column is for yapsin 2. This
+cross-check of substrate identities supplies no Kex2 Thr rate or upper bound.
+[Komano et al., Table II](https://pubmed.ncbi.nlm.nih.gov/10446224/).
+
+In Winter et al., Fig. S3, recombinant baker's yeast Kex2 was tested against
+228 synthetic 14-mers with a no-enzyme control. The published standard panel
+has 12 Arg–Ser windows, zero Lys–Arg–Ser and zero Thr–Arg–Ser. Two readers
+counted the motifs independently using the printed sequence list and the
+machine-readable panel. Neither motif therefore has an assayed comparator in
+that reference panel. Counts describe its composition, not cleavage outcomes.
+An original run-specific manifest would be needed to equate the lists
+row for row. [Winter et al., Fig. S3](https://doi.org/10.1128/mBio.01514-16)
+· [Rohweder et al., Table 2](https://escholarship.org/uc/item/7hp0w2dv)
+· [Panel CSV](https://github.com/baynec2/mspms/blob/7a25e29f5504ed6c2bb3516e977cfe487617cdce/inst/extdata/peptide_library.csv).
+
 **Readout for the fixed pair.** Compare the initial formation rates of the two
 distinct N-terminal products in one mixture, in molar units, and retain the
 target rate alongside the ratio. Both peptides release the same C-terminal
