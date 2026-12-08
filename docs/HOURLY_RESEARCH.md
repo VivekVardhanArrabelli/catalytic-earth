@@ -188,12 +188,13 @@ exists and the result could change the method or investment. Parallelize
 independent work; resolve dependent questions in order. Do not invent work to
 keep every agent occupied or claim that a failed attempt advanced the science.
 
-Work productively for approximately 45–50 minutes, reserving enough time for
-the checks the change needs. Begin final wrap-up by minute 50 and aim to finish
-by minute 55. These are upper work budgets, not a minimum: conclude earlier
-after a useful result if another action has no justified information gain or
-cannot fit safely. If useful bounded work fits, continue it. Do not sleep or
-create filler work to reach a duration.
+For the hourly Problem 8 run, aim to spend the first 50–55 minutes on biology
+and finish the handoff within the hour. Save an early finding while its source
+is in hand. If time remains, follow the next comparison or uncertainty that
+could change the peptide decision. Reopen the original figure or table when
+a label, denominator or unit determines the conclusion. Checkpoint by minute
+55 and verify the remote result and next question. End early when a named
+dependency exhausts the useful work. Avoid idle time and filler.
 
 Timeboxing is an agent instruction, not a hard process kill. If validation,
 review or Git publication runs late, stop starting new work and checkpoint
