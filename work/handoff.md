@@ -26,11 +26,17 @@ fluorogenic substrates (268-fold). Their turnover numbers are 23 and
 of our prediction while leaving its magnitude on an Arg–Ser peptide bond
 unmeasured. [Original table, p. 925](https://brennerlab.net/files/brenner92.pdf#page=4).
 
-**Next biological decision.** Look for a directly tabulated, matched Lys/Thr
-comparison from the internally quenched series if a legitimate accessible
-copy becomes available, or a comparably matched cell-free peptide-bond
-measurement that could change the forecast. Record the exact row and bond
-before carrying a quantitative ratio forward. For the fixed pair, assess
+**Next biological decision.** How much confidence should the fluorogenic
+reporters give us about a Lys preference on a peptide bond? Compare the
+P2 substitutions actually shared by Bevan Figure 4A and 4B, each relative to
+the Lys control in its own panel. Keep replicate labels and differing flanks
+visible. A reversal or unresolved ordering would limit transfer between these
+assays. Agreement on shared residues would still leave threonine unmeasured
+in panel B. A matched Lys/Thr peptide-bond row in the original Rockwell
+table, if accessible, would bear more directly on our choice. Record the
+exact row and bond before carrying a quantitative ratio forward.
+
+**Readout for the fixed pair.** Assess
 quantifiable target cleavage and the ratio of initial intended-product rates
 at the same stated starting concentrations and enzyme amount. Directly
 measured rates can be compared without fitting either Michaelis constant.
