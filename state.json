@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-measured-context-dec08",
+    "repository_commit": "8f97bcd29fd3614c19c7b65f0f645c487d54b741",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 19,
