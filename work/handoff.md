@@ -1,68 +1,49 @@
 # Handoff
 
 <!-- current-research-handoff:start -->
-## Current research handoff — Kex2 actual-peptide analog constrains direction, not the fixed-pair benchmark, 2026-12-07
+## Current research handoff — yeast Kex2 peptide preference, 2026-12-07
 
-- **Run/continuity and decision:** cloud automation run
-  `automation-6ac8bd9adeb8819096b82a61101ea18a-20261208T031340Z`,
-  shared-control epoch 16, from merged main
-  `b57b63b4aae4684d921fcbe23bb1401056af1b88`. The peptide decision was whether
-  an actual-peptide-bond measurement changes the fixed-pair choice
-  `GASLSKR↓SAGTLE` over `GASLSTR↓SAGTLE`, or whether the proposed fivefold
-  initial-rate benchmark remains wholly unmeasured. The previous recorded run
-  contained only a stale-reservation blocker; the control branch was found idle
-  after a separately verified recovery, with no scientific result to inherit.
-- **Measured fluorogenic-amide analog (not the fixed pair):** Brenner & Fuller,
-  PMID 1736307, Table 3 rows 2 and 8 report `kcat/Km` values
-  5,900,000 and 22,000 M^-1 s^-1 for the matched P2 Lys-Arg and Thr-Arg
-  peptidyl-MCA substrates: a `5900000/22000 = 268.18` efficiency preference.
-  Their turnovers are 23 and 18 s^-1, only `23/18 = 1.28`; the large
-  efficiency ratio therefore is not a 268-fold turnover or initial-rate result
-  at arbitrary substrate concentration.
-- **Measured actual-peptide-bond analog (not the fixed pair):** Rockwell et al.,
-  PMID 9048578, used an internally quenched series
-  `Arg-GlE-Nle-Tyr-Xaa-Arg↓Glu-Ala-Glu-Ala-LyD-Arg`, changing P2 `Xaa`
-  while hydrolyzing the Arg-Glu peptide bond. Bevan et al., PMID 9724712,
-  Figure 4B republishes these purified soluble-Kex2 `kcat/Km` ratios normalized
-  to P2 Lys. A conservative log-plot transcription places P2 Thr at about
-  0.15–0.20 of Lys, i.e. an approximately 5–7-fold Lys/Thr catalytic-efficiency
-  preference. This plot-read interval, not a raw table refit, is retained as its
-  uncertainty. Figure 4 identifies the construct and source explicitly; the
-  Rockwell abstract independently confirms that this internally quenched set
-  measures cleavage at an actual peptide bond and that peptide-bond and MCA
-  positional specificity were broadly comparable.
-- **Interpretation and contrary evidence:** the actual-bond analog supports the
-  direction `Lys-Arg > Thr-Arg` and makes a roughly fivefold efficiency effect
-  plausible, but it sharply tempers the 268-fold MCA analogy. Thr-Arg remained
-  a good Kex2 site (Bevan ranks it third at P2), and the analog differs from the
-  fixed pair at P3 (Tyr versus Ser), P1' (Glu versus Ser), both flanks and the
-  reporter groups. No exact-pair measurement was found in the repository or an
-  exact-sequence primary-source search. Thus the biological prediction remains:
-  unmodified baker's-yeast Kex2 favors `GASLSKR↓SAGTLE`; the quantitative
-  fivefold **initial intended-product rate** criterion remains an unmeasured
-  hypothesis for this pair.
-- **Endpoint limitation:** an efficiency ratio equals the equal-concentration
-  initial-rate ratio only in the common low-substrate regime
-  (`[S] << Km` for both). In general,
-  `vK/vT=(eK/eT)*(1+[S]/KmT)/(1+[S]/KmK)`; neither the MCA ratio nor Figure 4B
-  alone fixes the requested initial-rate ratio. A fixed-interval product amount
-  would be a third, condition-specific estimand and must not be relabeled.
-- **Next biological decision / quiet stop:** additional modeling cannot resolve
-  the benchmark. Resume only when owner-supplied or published cell-free data
-  measure both exact, unmodified peptides with the same unmodified laboratory
-  Kex2 preparation. The decisive record needs equal starting concentrations and
-  enzyme, a verified linear initial interval, intended Arg-Ser product identity
-  by LC-MS/HPLC (or an equivalently bond-specific method), and either both
-  `Km` values or substrate concentrations low relative to both `Km` values.
-  Evaluate `v0(KR)/v0(TR) >= 5` exactly as preregistered, including a miss.
-  Until such data appear, perform only a quiet evidence check; do not add model
-  complexity, enzyme design, cell work, quantum chemistry, purchases or outreach.
-- **Sources/boundaries:** Brenner & Fuller DOI 10.1073/pnas.89.3.922; Rockwell
-  et al. DOI 10.1021/bi961779l; Bevan et al. DOI
-  10.1073/pnas.95.18.10384, especially Figure 4B and its caption. No paid
-  compute, model scoring, enzyme sequence generation, wet work, order or
-  outreach. PRs #139 and #153 remain preserved constraints rather than evidence
-  of cleavage for this pair.
+The prediction for purified, unmodified yeast Kex2 is faster cleavage of
+`GASLSKR↓SAGTLE` than of `GASLSTR↓SAGTLE`. Fivefold faster initial
+formation of the intended product at equal starting peptide concentrations
+is the proposed pilot threshold. The exact-pair measurement remains open.
+
+**Correction to PR #154.** In Bevan et al., p. 10388, the point near 0.15
+in Figure 4B is labeled P (proline). The six labels are K, R, P, E, F and
+M/X. The caption identifies X as norleucine used for the in-vitro comparison.
+Panel B contains no T (threonine) point. We withdraw the previously reported
+five- to sevenfold Lys/Thr peptide-bond efficiency ratio. Panel A contains
+two T points for a different substrate format, peptidyl-MCA. The Rockwell
+abstract confirms that the authors also studied internally quenched peptides
+but gives no individual Lys/Thr values for that series. The original numeric
+table remains unverified. [Bevan et al., Figure 4 and caption](https://brennerlab.net/files/bevan98.pdf#page=5)
+· [Rockwell et al.](https://pubmed.ncbi.nlm.nih.gov/9048578/).
+
+**What the numbers support.** Brenner & Fuller, Table 3, rows 2 and 8, give
+catalytic efficiencies of 5,900,000 and 22,000 M⁻¹ s⁻¹ for matched Lys/Thr
+fluorogenic substrates (268-fold). Their turnover numbers are 23 and
+18 s⁻¹ (1.28-fold). They release MCA. These measurements support the direction
+of our prediction while leaving its magnitude on an Arg–Ser peptide bond
+unmeasured. [Original table, p. 925](https://brennerlab.net/files/brenner92.pdf#page=4).
+
+**Next biological decision.** Look for a directly tabulated, matched Lys/Thr
+comparison from the internally quenched series if a legitimate accessible
+copy becomes available, or a comparably matched cell-free peptide-bond
+measurement that could change the forecast. Record the exact row and bond
+before carrying a quantitative ratio forward. For the fixed pair, assess
+quantifiable target cleavage and the ratio of initial intended-product rates
+at the same stated starting concentrations and enzyme amount. Directly
+measured rates can be compared without fitting either Michaelis constant.
+The two N-terminal products distinguish the substrates in a mixture. Both
+release the same C-terminal fragment, `SAGTLE`. Preserve a nondetection as
+a bound. Advance to the next consequential in-scope analysis whenever one
+remains. Record an assay dependency once when additional computation can no
+longer change the decision.
+
+**Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
+Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
+from `3021a8eefe90f2c43903aa5ce250dcc51f3c11fa`. Two readers inspected the
+published figure independently. See [ER-015](../ERRATA.md#er-015--kex2-threonine-in-bevan-figure-4b).
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
