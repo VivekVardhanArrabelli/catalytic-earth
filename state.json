@@ -15,18 +15,18 @@
     "workers_terminal": false
   },
   "coordinator": {
-    "epoch": 14,
-    "heartbeat_at": "2026-10-09T22:05:47Z",
-    "lease_expires_at": "2026-10-09T22:20:47Z",
-    "owner": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261009T220325Z:48a33dc1-4618-4365-9e8d-c8e34c2f86ea"
+    "epoch": 15,
+    "heartbeat_at": "2026-12-08T03:07:25Z",
+    "lease_expires_at": "2026-12-08T03:22:25Z",
+    "owner": "peptide-schedule-recovery-872d2538-99b1-46db-a2bb-92f7301a7fa0"
   },
   "job": null,
   "job_history": [],
   "phase": "researching",
   "recovery": {
-    "claimed_at": null,
-    "previous_owner": null,
-    "required": false
+    "claimed_at": "2026-12-08T03:07:25Z",
+    "previous_owner": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261009T220325Z:48a33dc1-4618-4365-9e8d-c8e34c2f86ea",
+    "required": true
   },
   "schema_version": "catalytic-earth.cloud-research-control.v1"
 }
