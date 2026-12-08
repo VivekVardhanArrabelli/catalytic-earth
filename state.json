@@ -1,5 +1,5 @@
 {
-  "active_run_id": "dec08-1511-pooled",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-pooled-errors-dec08",
-    "repository_commit": "727dcb0160cec09b258e7957b931ad68010f6815",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 26,
-    "heartbeat_at": "2026-12-08T22:07:39Z",
-    "lease_expires_at": "2026-12-08T22:22:39Z",
-    "owner": "6ac8bd9adeb8819096b82a61101ea18a-091580d9-f11c-8321-8e6d-fa401f5b64ac"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
