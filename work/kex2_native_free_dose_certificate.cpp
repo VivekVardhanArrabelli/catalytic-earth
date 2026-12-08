@@ -594,4 +594,3 @@ int main(int argc, char** argv) {
     if (independent_q) puts("Independent QRR reference retention in the two preparations.");
     return 0;
 }
-
