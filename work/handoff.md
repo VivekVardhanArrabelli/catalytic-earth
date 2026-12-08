@@ -197,23 +197,14 @@ Source work and scientific review ran through about 09:02 Chicago, roughly
 cooldown interleaved. Worker CPU time is unavailable. Publication and CI
 waiting are separate from this elapsed research interval.
 
-**Next consequential question.** In the same published P1-Arg synthetic
-reporters, do the directly observed, unsaturated stopped-flow traces and
-reported substrate concentrations constrain the acylation efficiency
-(k2/KS under the authors' model) more tightly than the separate lower
-bounds in Table I? Check which data are plotted, fitted, or only described,
-instrument dead time, identifiability and units; compare any defensible
-estimate with the simplest measured steady-state specificity rule.
-Figure 3A plots fitted burst k_obs versus concentration for the Z-capped
-reporter; 3B replots the same observations. Figure 1 gives two sample
-traces, while Figure 2 gives steady-state velocities from that experiment.
-There is no corresponding Ac burst series plotted. Use Figure 2 as the
-same-reporter empirical cross-check and retain that attribution limit.
-Stop that inference if the observations identify only a bound or if the
-needed trace/points are absent. Do not repeat the completed cap-ratio
-calculation, divide two lower bounds, or impute an ester KM. This can
-clarify what kinetic information transfers from the already measured
-reporters; it cannot establish either rate on the fixed pair.
+**Next consequential question.**
+
+**December 8 Figure 3A checkpoint.** PR #157 merged at 38d008f34fabc0a1c1945458e6f2651b2f9b3487 after P0 contracts passed. Its branches of evidence above and its closed searches remain in force. Rockwell & Fuller, 2001, Figs. 1–3 concern one Z-capped Nle–Tyr–Lys–Arg–MCA reporter. At 21 °C and pH 7.26, Fig. 2 reports 39.4 V/s at saturation, normalized turnover 19 s⁻¹ and KM 4 µM. The calculated steady-state specificity constant is **4.75 × 10⁶ M⁻¹ s⁻¹**. Figure 3A's apparent burst constants come from the same stopped-flow traces. Independent reads place the 1 µM group at about 20–23 s⁻¹ and the 10 µM group at about 260–335 s⁻¹. Their observed secants are roughly 20–34 × 10⁶ M⁻¹ s⁻¹. The scatter and increase of some secants at low concentration preclude an exact common fit to Eq. 2, which requires kobs/[S] to fall with [S]. Figure 3B reuses these observations. The 550 s⁻¹ apparent ceiling has a 1.26 ms half-time against 1.5 ms dead time. The low-concentration observations constrain a scale under assumptions but supply neither a calibrated steady-state specificity constant nor a fixed-pair ratio. [Figure 3 original](https://ars.els-cdn.com/content/image/1-s2.0-S002192582074086X-gr3_lrg.jpg) · [Paper and Figure 2](https://doi.org/10.1074/jbc.M105782200).
+
+**Ownership and next question.** This intermediate save is under run 20261208T151357Z-burst, epoch 20. Coordinator [6b181ebc-f294-83ea-8572-c773e8967194](https://chatgpt.com/c/6b181ebc-f294-83ea-8572-c773e8967194). Science [6b181f44-aa40-83ea-8300-400d042af191](https://chatgpt.com/c/6b181f44-aa40-83ea-8300-400d042af191) read the original plot and quantified low-concentration points. Reviewer [6b181ee7-5ae8-83ea-a488-9545c1de31a2](https://chatgpt.com/c/6b181ee7-5ae8-83ea-a488-9545c1de31a2) independently read the publisher figure and checked the prior receipt and commit times. Both accepted explicit gpt-6.2-astra/max requests and returned results. Separate serving settings were unavailable. The prior 08:11 Chicago slot started 08:11:41 and was flagged failed at 08:41:44. Its coordinator saved additional work at 08:47:46 and 09:02:21. Its released reservation was idle on entry. The exact prior chat finish time was not exposed.
+
+Compare the marker-derived slopes across concentration ranges and test whether deacylation or fluorescence calibration can reconcile the discrepancy before transferring any magnitude. The baseline remains Figure 2 for sustained turnover on its own reporter. Keep the Lys-faster fixed-pair prediction and fivefold prospective threshold. No new measurement of either intended product on the fixed pair.
+
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
