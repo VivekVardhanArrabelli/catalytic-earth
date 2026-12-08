@@ -16,8 +16,8 @@
   },
   "coordinator": {
     "epoch": 21,
-    "heartbeat_at": "2026-12-08T16:27:31Z",
-    "lease_expires_at": "2026-12-08T16:42:31Z",
+    "heartbeat_at": "2026-12-08T16:31:05Z",
+    "lease_expires_at": "2026-12-08T16:46:05Z",
     "owner": "6ac8bd9adeb8819096b82a61101ea18a-858b9706-7cdc-8324-ba31-961c9ea618b7"
   },
   "job": null,
