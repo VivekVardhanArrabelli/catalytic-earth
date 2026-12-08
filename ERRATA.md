@@ -190,7 +190,7 @@ threonine is labeled P, for proline. Figure 4B contains no threonine point.
 The two T points in Figure 4A belong to the peptidyl-MCA series. The fivefold
 initial-rate prediction for the project's Arg–Ser peptide pair remains
 unmeasured. [Bevan et al., Figure 4, p. 10388](https://brennerlab.net/files/bevan98.pdf#page=5)
-· [Project handoff](work/handoff.md).
+· [Project handoff](https://github.com/VivekVardhanArrabelli/catalytic-earth/blob/main/work/handoff.md).
 
 ## Propagation rule
 
