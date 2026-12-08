@@ -1,5 +1,5 @@
 {
-  "active_run_id": "dec08-1311-reporter-transfer",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-held-position-dec08",
-    "repository_commit": "02548c67d2f08fdb23b7003afa6f56d8b0185ef5",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 24,
-    "heartbeat_at": "2026-12-08T20:06:56Z",
-    "lease_expires_at": "2026-12-08T20:21:56Z",
-    "owner": "13h11:80bb0826-56d4-4f10-9965-09f05dbfb083"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
