@@ -5,8 +5,9 @@
 
 The prediction for purified, unmodified yeast Kex2 is faster cleavage of
 `GASLSKR↓SAGTLE` than of `GASLSTR↓SAGTLE`. Fivefold faster initial
-formation of the intended product at equal starting peptide concentrations
-is the proposed pilot threshold. The exact-pair measurement remains open.
+formation of the intended product when both peptides start at equal
+concentrations in the same mixture is the proposed pilot threshold.
+The exact-pair measurement remains open.
 
 **Correction to PR #154.** In Bevan et al., p. 10388, the point near 0.15
 in Figure 4B is labeled P (proline). The six labels are K, R, P, E, F and
@@ -36,15 +37,15 @@ in panel B. A matched Lys/Thr peptide-bond row in the original Rockwell
 table, if accessible, would bear more directly on our choice. Record the
 exact row and bond before carrying a quantitative ratio forward.
 
-**Readout for the fixed pair.** Assess
-quantifiable target cleavage and the ratio of initial intended-product rates
-at the same stated starting concentrations and enzyme amount. Directly
-measured rates can be compared without fitting either Michaelis constant.
-The two N-terminal products distinguish the substrates in a mixture. Both
-release the same C-terminal fragment, `SAGTLE`. Preserve a nondetection as
-a bound. Advance to the next consequential in-scope analysis whenever one
-remains. Record an assay dependency once when additional computation can no
-longer change the decision.
+**Readout for the fixed pair.** Compare the initial formation rates of the two
+distinct N-terminal products in one mixture, in molar units, and retain the
+target rate alongside the ratio. Both peptides release the same C-terminal
+fragment, `SAGTLE`, so its signal alone cannot identify which substrate was
+cut. Under simple competition at one active site, matched initial substrate
+concentrations make the rate ratio equal to the ratio of the two specificity
+constants. Directly measured rates require no fit of either Michaelis constant.
+Separate reactions could supply supporting data, but would leave performance
+in the mixture open. Keep a nondetection as a bound. [Cornish-Bowden, 1984](https://pubmed.ncbi.nlm.nih.gov/6748701/).
 
 **Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
 Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
