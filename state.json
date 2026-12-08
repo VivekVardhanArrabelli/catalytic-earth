@@ -1,5 +1,5 @@
 {
-  "active_run_id": "20261208T170815Z-ph",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,19 +10,19 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-ph-holdout-dec08",
-    "repository_commit": "afbf026703cc26725e50dac74047c891dad78161",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 22,
-    "heartbeat_at": "2026-12-08T18:05:54Z",
-    "lease_expires_at": "2026-12-08T18:20:54Z",
-    "owner": "6ac8bd9adeb8819096b82a61101ea18a:f51519fa-7857-4a47-8b1e-cf9d3301452d"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
