@@ -239,6 +239,21 @@ For Ac-PMYKR at 37 °C the 2002 K-response equation with printed K1=22 mM and ma
 
 Run 20261208T161144Z-order, epoch 21. [Coordinator](https://chatgpt.com/c/6b182c45-28e4-83ea-a8ea-f46f0b2040e7), [science lead](https://chatgpt.com/c/6b182cbe-a5fc-83ea-a6ea-3a8c2c0c70f6), [read-only reviewer](https://chatgpt.com/c/6b182c66-f024-83ea-a687-6be0aa3c10f5). Both structured gpt-6.2-astra/max worker requests were accepted and both workers independently returned readings at 5 mM. No separate serving settings were exposed. The prior 09:11 slot started 09:13:57, was flagged failed 09:44:02, and produced the terminal scientific commit at 10:03:51. Its named workers and results are above. The current scientific branch is codex/kex2-order-dec08. This intermediate save keeps ownership active. Next score common versus history-specific responses with concentration-level holdouts, then test whether a reporter's history effect transfers to another measured background. Retain the closed searches, missing fixed-pair measurement and prospective fivefold threshold.
 
+**Held-out potassium concentrations.** In Antunes' published Fig. 2, hold each of 5, 10, 16 and 20 mM out of *both* histories at once. At the remaining knots, pool the two histories by averaging their plotted values at common doses, then linearly interpolate. Compare with interpolating each history separately. Each panel contributes five scored markers; D includes a partially obscured open 5 mM marker. Mean absolute errors below are percentage points on the published scale.
+
+| Reporter panel | Shared curve | Separate curves |
+| --- | ---: | ---: |
+| A | 6.0 | 9.0 |
+| B | 54.2 | 11.0 |
+| C | 12.0 | 5.1 |
+| D | 6.6 | 7.3 |
+
+Pooling two separately interpolated curves with equal history weights gives 7.4, 37.1, 8.7 and 6.3 points. When lower interior concentrations down to 0.5 mM are included, separating histories also helps A. The large B difference persists under both checks. At 5 and 50 mM, respectively, fresh/serial plotted ratios for A–D are (1.13, 2.32, 1.16, ~1.01) and (1.70, 8.72, 0.99, 1.11). B retains ~39.5% of its 5 mM activity in the fresh series and ~10.5% in the serial series at 50 mM. Their quotient, ~3.75, cancels a fixed multiplicative normalization for each history. On the four 5→50 changes, predicting no change had 0.72 log₂ mean absolute error versus 0.87 when predicting the held-out reporter's change by the geometric mean of the other three changes. The B-specific split does not supply a transferable fivefold multiplier. No raw trajectories, independent replicate errors or timed sample histories can be reconstructed from these plots.
+
+**Same reporter in a second plot.** The reviewer recovered panel C's reporter in final Fig. 1A (open squares, variable KCl with 2 mM calcium). Relative to that curve's own ~331 UAF/min at zero, its 5 mM and 50 mM points are ~174% and 21%. Fig. 2C gives ~140%/120% at 5 mM and ~100%/102% at 50 mM for fresh/serial histories. On seven nonzero observed Fig. 1A concentrations, absolute interpolation errors average ~37, 40 and 45 points for Fig. 2C fresh, serial and constant 100%. Omitting 1 mM reverses the first two by <1 point. The two series' assay history, substrate concentration and independent provenance cannot all be matched. The high-dose discrepancy rules out using either plotted history as a general correction even for this one reporter. [Final Fig. 1](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr1_lrg.jpg) · [Final Fig. 2](https://ars.els-cdn.com/content/image/1-s2.0-S0301462217303046-gr2_lrg.jpg).
+
+Next compare the separately measured turnover and specificity salt responses for the EAD and Ac-PMYKR reporters and bound finite-window substrate depletion in the directly matched 1992 Lys/Thr MCA measurements. A complementary read-only worker is checking whether measured pH response transfers between low- and high-substrate readouts in the same benign reporters. The fixed peptide pair remains unmeasured. These are intermediate findings under the same reservation.
+
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
