@@ -248,6 +248,38 @@ MCA table values. That search for a direct matched measurement is closed.
 The December 8 owner correction supersedes the earlier global watch.
 Continuation is [PR #156](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/156).
 
+**Winter yeast-control evidence.** The eight reported yeast Kex2 cuts in
+[Fig. S3A](https://pmc-oa-opendata.s3.amazonaws.com/PMC5021810.1/mbo004162993sf3.tif)
+map to seven parents in the published standard reference. Two are adjacent
+on TDP178, at positions 11 and 12. The first-observed bins are 240 and
+15 minutes respectively. Under a model restricted to these two measured
+cuts, intact N12 supports a first cut at 12, and the complementary RDW
+supports a first cut at 11. N11 and DW can also form after a second cut.
+RDW is isobaric with a different reference peptide's terminal DWR. The
+figure gives site windows and detection times, without identifying the
+supporting terminal ion or its abundance. The paper's allowed Trp oxidation
+would put singly protonated oxidized DW above 325 m/z even though unmodified
+DW is below it. Eligibility for fragmentation does not establish detection.
+
+All eight *calculated* N-terminal products have unique unmodified elemental
+formulas among either-terminal fragments of the 228-member reference
+assuming the same terminal chemistry. Only two of eight C products do.
+This statement concerns possible signals in the reference panel; it cannot
+assign a historical peak. For the fixed pilot pair, both C products are
+the same molecule. The two distinct N products identify the parent and
+intended cleavage, although a later cut on an already shortened parent can
+also produce an intact N fragment.
+
+[MassIVE filename map](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000079564%2Fother%2FWinter_etal_MS_filenames.xlsx),
+MSP-MS sheet G2:H15, links the yeast samples to T20141003-12/13 (15 min),
+-14/15 (60 min), -16/17 (240 min), -10/11 (no enzyme, 240 min), and
+-19/20 and -21/22 (EDTA, 15 and 240 min). There is no listed t0. The
+[deposit](https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=e307472b361e4f39bc5db44e2ac48e14)
+has 70 raw files and a filename workbook, with no processed peak table.
+The 12 yeast/control files are 94.9–102.8 MiB apiece. The one- and five-minute
+data and quantitative sublibrary analysis in the paper belong to another arm.
+No yeast-control peak intensities were attributed from that arm.
+
 **December 8 recovery and current question.** The 07:11 Chicago slot
 (`a12ce15c-11a4-832b-bf81-0f228ee2cb7f`) ran 13:11:23.384–13:12:21.005 UTC
 (57.62 s). There is no attributable calculation, worker ID, control lease
@@ -255,17 +287,22 @@ or scientific commit for that slot. The separate [recovery analyst](https://chat
 turn `01a255f6-e93a-7669-99a9-f6bbd3b8a385`, was credited in the live
 handoff with the P1′ 1/6 result. This slot independently reproduced it.
 Run `20261208T141141Z-panels` (epoch 19, base `d828cd0`) started
-14:11:41 UTC. Read-only workers `/root/science` and `/root/review` were
+14:11:41 UTC. Durable coordinator `6b18102f-edc8-83e9-8aa5-f04ed1d7709a` owns the writes.
+Read-only workers `/root/science` (thread `6b1810aa-5854-83e9-8254-948c8069b0a6`)
+and `/root/review` (thread `6b1810b4-75cc-83e9-b452-1c743dbc80ae`) were
 requested with structured model `gpt-6.2-astra` and effort `max`.
 Both returned source observations and calculations. The dispatch receipts
 expose those requests and task paths, without separate serving-model
 attestations. The scientific lead computed the table and held-out comparison;
 the reviewer independently checked the counts, preceding slot, MCA figure and
 attenuation. The censoring analysis above and product-readout comparisons are complete.
-Next check whether Winter's archived synthetic yeast-control signals can
-be assigned to the eight previously reported cuts and whether calibrated
-quantitative time-course evidence exists for that arm. Keep the closed
-membership search closed.
+The scheduler recorded failure at 14:41:44 UTC after 30 min 03 s while
+the underlying coordinator and workers continued. The live task was
+updated and reread at 14:44 UTC. PR #157 is an intermediate branch save.
+The current bounded question is whether the confirmed 15-minute yeast
+control's accessible instrument metadata specifies the charge-selection
+rule needed to exclude a competing fragment assignment. No worker is
+declared terminal by this checkpoint. Keep the membership search closed.
 
 **Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
 Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
