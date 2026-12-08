@@ -1,5 +1,5 @@
 {
-  "active_run_id": null,
+  "active_run_id": "dec08-1411-tyr-extension",
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -15,14 +15,14 @@
     "workers_terminal": false
   },
   "coordinator": {
-    "epoch": 24,
-    "heartbeat_at": null,
-    "lease_expires_at": null,
-    "owner": null
+    "epoch": 25,
+    "heartbeat_at": "2026-12-08T20:13:57Z",
+    "lease_expires_at": "2026-12-08T20:28:57Z",
+    "owner": "14h11:e72e3cb9-f3cc-832a-8993-4c37eb74d611"
   },
   "job": null,
   "job_history": [],
-  "phase": "idle",
+  "phase": "researching",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
