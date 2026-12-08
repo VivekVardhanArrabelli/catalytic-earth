@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-tyr-extension-dec08",
+    "repository_commit": "5eb52d40912bad7e77a7b31115600c5df9fced2e",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 25,
