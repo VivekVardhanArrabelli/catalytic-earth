@@ -1,5 +1,5 @@
 {
-  "active_run_id": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261009T220325Z",
+  "active_run_id": null,
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -10,23 +10,23 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "main",
-    "repository_commit": "b57b63b4aae4684d921fcbe23bb1401056af1b88",
-    "workers_terminal": true
+    "repository_branch": null,
+    "repository_commit": null,
+    "workers_terminal": false
   },
   "coordinator": {
     "epoch": 15,
-    "heartbeat_at": "2026-12-08T03:07:25Z",
-    "lease_expires_at": "2026-12-08T03:22:25Z",
-    "owner": "peptide-schedule-recovery-872d2538-99b1-46db-a2bb-92f7301a7fa0"
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "owner": null
   },
   "job": null,
   "job_history": [],
-  "phase": "researching",
+  "phase": "idle",
   "recovery": {
-    "claimed_at": "2026-12-08T03:07:25Z",
-    "previous_owner": "automation-6ac8bd9adeb8819096b82a61101ea18a-20261009T220325Z:48a33dc1-4618-4365-9e8d-c8e34c2f86ea",
-    "required": true
+    "claimed_at": null,
+    "previous_owner": null,
+    "required": false
   },
   "schema_version": "catalytic-earth.cloud-research-control.v1"
 }
