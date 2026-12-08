@@ -4,12 +4,12 @@
     "202605": 95,
     "202606": 1152,
     "202609": 26,
-    "undated": 83
+    "undated": 85
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "b8b0c60c61e4d25e576186dc08cf8d6657d904926f0ef4dfab0a9c8027103007",
-  "logical_bytes": 10780859,
-  "member_count": 1356,
+  "git_index_sha256": "fe6c4c1b88a253422cd892860216522ede9756882356567046bc412293fbff57",
+  "logical_bytes": 10781273,
+  "member_count": 1358,
   "members": [
     {
       "bundle_group": "202605",
@@ -4051,8 +4051,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2085279,
-      "git_object_id": "9afc3ed5f6683494084918b5286993888c33daab",
+      "bytes": 2077323,
+      "git_object_id": "92fce48869e00b9a350dcac140aa8e96133765b8",
       "path": "work/handoff.md"
     },
     {
@@ -4396,6 +4396,18 @@
       "bytes": 25689,
       "git_object_id": "9bbf8611983280fae0eeaa1dfda215570e1bd150",
       "path": "work/kex2_native_free_dose_certificate.cpp"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 1371,
+      "git_object_id": "71fac5cdeff86acec71411930dc13a65d98e9656",
+      "path": "work/kex2_tdp178_site12_ions.tsv"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 6999,
+      "git_object_id": "2f82be9acd0dbae34d9398997392c09a360b912d",
+      "path": "work/kex2_tdp178_site12_scans.mgf"
     },
     {
       "bundle_group": "undated",
@@ -8148,7 +8160,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "372ac423ac1b44175d9b9a94d31cd8036d33a11c148b41aaad074245d6df7d34",
+  "membership_sha256": "de9e85a2136c4c3d9810557ec41105072d0ded5e95d6e01d2b369b5399b4eb1e",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
