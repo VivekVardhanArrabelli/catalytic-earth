@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-burst-dec08",
+    "repository_commit": "fa69bc2091ff96d1129acc0bbda427db837273be",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 20,
