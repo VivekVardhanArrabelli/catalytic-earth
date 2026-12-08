@@ -49,26 +49,64 @@ entry. The 6.6-fold Glu/Ser efficiency difference describes a change at P1′,
 a position that is identical in the two chosen peptides. [Study and DOI](https://doi.org/10.1016/j.biochi.2016.10.003)
 · [Accepted manuscript, Table 3 and enzyme methods](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease).
 
-**Next biological decision.** Neither reporter series bounds the fivefold
-preference for the fixed pair. The 2016 study kept Lys at P2, and the
-matched Lys/Thr study used an MCA leaving group. Combining their ratios
-would assume that the effects of these positions transfer across substrates.
-Look for a published cell-free comparison that varies only P2 Lys/Thr on a
-shared Arg–Ser peptide background. Record what was actually assayed and
-whether the source includes uncleaved comparators. An absent sequence in a
-list of cleavage products supplies no rate bound. If a matched result is
-unavailable, the specific missing evidence is initial intended-product
-formation for each of the two fixed peptides together.
+**Prediction and next decision.** Retain baker's yeast Kex2 and the
+directional prediction that the Lys peptide is faster. Fivefold remains
+a prospective threshold. Both the target's absolute rate and the fixed-pair
+ratio remain unmeasured. Watch for new cell-free data, including a measured
+matched P2 Lys/Thr comparison on an Arg–Ser background. Reopen analysis
+when new evidence arrives. Neither structure scores (PR #139) nor fitting
+these reporter data would determine the two missing initial rates.
+
+**Follow-up on matched peptide-bond data.** The coauthors' later Table II,
+set A, lists the Tyr–X–Arg↓Glu reporter series with seven P2 residues
+including Lys. Thr is absent. Its kinetic column is for yapsin 2. This
+cross-check of substrate identities supplies no Kex2 Thr rate or upper bound.
+[Komano et al., Table II](https://pubmed.ncbi.nlm.nih.gov/10446224/).
+
+Winter et al., Fig. S3A, shows eight dibasic cuts by recombinant baker's
+yeast Kex2 in a 228-peptide mixture. None of the eight has Ser immediately
+after the cut. The published standard panel contains 12 Arg–Ser windows
+and zero Lys–Arg–Ser or Thr–Arg–Ser windows. The counts agree across a
+December 2016 Table S5 (Reference set, A3:A2966), a 2017 source FASTA
+(228 unique 14-mers), and an independent count of the standard panel CSV.
+Thus there is no measured Lys/Thr comparison here. Absence from the input
+panel supplies no rate bound. Fig. S3A identifies positives. Winter's
+supplemental workbook has no complete run-specific input list. The eight
+mapped sites are consistent with the published library. The 2015 library
+paper confirms the 124 + 104 design but its deposited supplements omit
+the full manifest. [Original library source](https://doi.org/10.1073/pnas.1507082112).
+[Winter et al., Fig. S3A](https://doi.org/10.1128/mBio.01514-16)
+· [2016 reference set, Table S5](https://doi.org/10.1371/journal.ppat.1006051.s018)
+· [2017 input library](https://doi.org/10.7554/eLife.27364.007)
+· [Panel CSV](https://github.com/baynec2/mspms/blob/7a25e29f5504ed6c2bb3516e977cfe487617cdce/inst/extdata/peptide_library.csv).
+
+The partially purified, detergent-solubilized yeast membrane preparation in
+Mizuno et al., Table 2, gave 92.8% for Boc–Leu–Lys–Arg–MCA relative to
+Boc–Gln–Arg–Arg–MCA at 100%. This is relative AMC release at 4.5 hours.
+The panel has no P2 Thr. It gives no absolute initial rate for either peptide.
+[Mizuno et al., Table 2](https://pubmed.ncbi.nlm.nih.gov/2647083/).
 
 **Readout for the fixed pair.** Compare the initial formation rates of the two
-distinct N-terminal products in one mixture, in molar units, and retain the
-target rate alongside the ratio. Both peptides release the same C-terminal
-fragment, `SAGTLE`, so its signal alone cannot identify which substrate was
-cut. Under simple competition at one active site, matched initial substrate
+distinct N-terminal products, GASLSKR (target) and GASLSTR (comparator), in
+the same initially equimolar mixture. Report both slopes in molar concentration
+per time, the Lys/Thr ratio and its uncertainty. If the comparator is below a
+quantified rate limit, retain that bound when evaluating fivefold. Both peptides release
+the same C-terminal fragment, `SAGTLE`, so its signal alone cannot identify
+which substrate was cut. Under simple competition at one active site, matched initial substrate
 concentrations make the rate ratio equal to the ratio of the two specificity
 constants. Directly measured rates require no fit of either Michaelis constant.
 Separate reactions could supply supporting data, but would leave performance
 in the mixture open. Keep a nondetection as a bound. [Cornish-Bowden, 1984](https://pubmed.ncbi.nlm.nih.gov/6748701/).
+
+**Run receipt.** Run 20261208T040711Z-kex2 (epoch 18) began at 04:07:11 UTC
+on December 8, base `f32daaa6`. The prior scheduled run lasted 8 min 55 s
+and stopped for an assay before checking the reporter label. After the
+correction in PR #155, this run reopened the matched-panel question.
+The directly rendered 1992 PDF and an independent NIH scan confirmed the
+MCA table values. The published peptide panels and membrane preparation above
+exhausted the identifiable decision-changing comparisons. The next input is
+new product-resolved cell-free data. Check quietly for it. No enzyme change.
+Continuation is [PR #156](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/156).
 
 **Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
 Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
