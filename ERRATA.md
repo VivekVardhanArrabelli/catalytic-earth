@@ -182,6 +182,16 @@ audit. `CLAIMS.md` is the canonical current claim ledger.
   Do not replace every N, change substrate-derived m1.a34, infer an experimental
   atom map, substitute a corrected Fe–C step, or validate the full proposal.
 
+## ER-015 — Kex2 threonine in Bevan Figure 4B
+
+PR #154 attributed an approximately five- to sevenfold Lys/Thr catalytic
+efficiency ratio to an internally quenched peptide series. The point read as
+threonine is labeled P, for proline. Figure 4B contains no threonine point.
+The two T points in Figure 4A belong to the peptidyl-MCA series. The fivefold
+initial-rate prediction for the project's Arg–Ser peptide pair remains
+unmeasured. [Bevan et al., Figure 4, p. 10388](https://brennerlab.net/files/bevan98.pdf#page=5)
+· [Project handoff](https://github.com/VivekVardhanArrabelli/catalytic-earth/blob/main/work/handoff.md).
+
 ## Propagation rule
 
 Current entry documents must link to this file and `CLAIMS.md`. Historical
