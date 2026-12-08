@@ -1,313 +1,219 @@
 # Handoff
 
 <!-- current-research-handoff:start -->
-## Current research handoff — yeast Kex2 peptide preference, 2026-12-08
+## Current research handoff — yeast Kex2 peptide preference, December 8, 2026
 
-The prediction for purified, unmodified yeast Kex2 is faster cleavage of
-`GASLSKR↓SAGTLE` than of `GASLSTR↓SAGTLE`. Fivefold faster initial
-formation of the intended product when both peptides start at equal
-concentrations in the same mixture is the proposed pilot threshold.
-The exact-pair measurement remains open.
+**Pilot decision.** Keep the prediction that established baker's yeast Kex2 forms
+the intended product of GASLSKR↓SAGTLE faster than that of GASLSTR↓SAGTLE
+in the same initially equimolar mixture. The proposed success threshold is
+fivefold. Both initial molar rates and their ratio remain unmeasured. Today's
+decision is to retain the direction and decline to forecast a magnitude.
+The December 8 owner correction keeps active science open within the existing
+cell-free reporter evidence. The previous exact-pair searches stay closed.
 
-**Correction to PR #154.** In Bevan et al., p. 10388, the point near 0.15
-in Figure 4B is labeled P (proline). The six labels are K, R, P, E, F and
-M/X. The caption identifies X as norleucine used for the in-vitro comparison.
-Panel B contains no T (threonine) point. We withdraw the previously reported
-five- to sevenfold Lys/Thr peptide-bond efficiency ratio. Panel A contains
-two T points for a different substrate format, peptidyl-MCA. The Rockwell
-abstract confirms that the authors also studied internally quenched peptides
-but gives no individual Lys/Thr values for that series. The original numeric
-table remains unverified. [Bevan et al., Figure 4 and caption](https://brennerlab.net/files/bevan98.pdf#page=5)
-· [Rockwell et al.](https://pubmed.ncbi.nlm.nih.gov/9048578/).
+**Measured reporter preferences across backgrounds.** Manfredi et al. report
+efficiencies for artificial reporters with and without an additional Tyr
+before the fixed KR. Each pair below is oriented toward its higher short-reporter
+efficiency. P1′ and P2′ are downstream of the bond; the pilot varies upstream
+P2. [Primary paper](https://doi.org/10.1016/j.biochi.2016.10.003) ·
+[Tables 2–5 and Results](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease).
 
-**What the numbers support.** Brenner & Fuller, Table 3, rows 2 and 8, give
-catalytic efficiencies of 5,900,000 and 22,000 M⁻¹ s⁻¹ for matched Lys/Thr
-fluorogenic substrates (268-fold). Their turnover numbers are 23 and
-18 s⁻¹ (1.28-fold). They release MCA. These measurements support the direction
-of our prediction while leaving its magnitude on an Arg–Ser peptide bond
-unmeasured. [Original table, p. 925](https://brennerlab.net/files/brenner92.pdf#page=4).
-
-**Does the preference carry across reporters?** For the four P2 residues
-shared between panels, the plotted efficiencies rank Lys > Arg > Pro >
-norleucine on MCA substrates and Arg > Lys > Pro > norleucine on internally
-quenched peptides. Each panel uses its own Lys control. Both Arg points
-in panel A come from different synthetic substrates and fall below Lys.
-Arg sits just above Lys in panel B, with no pointwise uncertainty shown.
-The M labels refer to methionine in the mating assay and norleucine in
-the purified-enzyme assay. The plotted change at the top and the absence
-of Thr in panel B leave a quantitative preference for our pair unsupported.
-[Bevan et al., Figure 4 and caption](https://brennerlab.net/files/bevan98.pdf#page=5).
-
-**Measured Arg–Ser cleavage.** A 2016 study used a purified, soluble,
-C-terminally truncated yeast Kex2. In its labeled YKR↓XAD reporter, the
-P1′ Ser row (#31) gives a turnover of 2.7 s⁻¹ and a catalytic efficiency of
-1.286 × 10⁶ M⁻¹ s⁻¹. The matched Glu row (#7) gives 5.1 s⁻¹ and
-8.50 × 10⁶ M⁻¹ s⁻¹. This provides direct evidence that soluble Kex2 can
-cut Arg–Ser and keeps it as the baseline. The reporter has Tyr at P3 and Lys
-at P2. Our peptides have Ser at P3 and differ at P2. Table 6 has no P3-Ser
-entry. The 6.6-fold Glu/Ser efficiency difference describes a change at P1′,
-a position that is identical in the two chosen peptides. [Study and DOI](https://doi.org/10.1016/j.biochi.2016.10.003)
-· [Accepted manuscript, Table 3 and enzyme methods](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease).
-
-**Prediction and next decision.** Retain baker's yeast Kex2 and the
-directional prediction that the Lys peptide is faster. Fivefold remains
-a prospective threshold. Both the target's absolute rate and the fixed-pair
-ratio remain unmeasured. The December 8 owner correction keeps the project active on existing
-cell-free reporter evidence. The original matched-assay searches are closed.
-
-**What transfers across reporter backgrounds?** [Manfredi et al., Results and Tables 2–4](https://doi.org/10.1016/j.biochi.2016.10.003)
-and the [authors' tables](https://www.academia.edu/112741972/Specificity_characterization_of_the_%CE%B1_mating_factor_hormone_by_Kex2_protease)
-report catalytic efficiencies for the short and added-Tyr reporters. The table
-below compares the published point estimates within each position. Each
-unordered pair is oriented by the higher short-reporter efficiency.
-
-| Varied position | Numeric identities with corresponding cuts | All pairs (same direction / reversed / tied) | Short preferences ≥5 | Same direction on longer reporter | Still ≥5 in same direction |
+| Varied position | Quantified identities with corresponding cuts | Direction among all pairs (same / reversed / tied) | Short preferences ≥5 | Kept direction | Kept ≥5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | P1′ (Tables 2/3) | 8 | 19 / 9 / 0 | 6 | 5 of 6 | 1 of 6 |
 | P2′ (Tables 2/4) | 6 | 11 / 3 / 1 | 9 | 7 of 9 | 3 of 9 |
 
-For reproduction, the aligned short/long efficiencies (mM⁻¹ s⁻¹) are P1′
-E 77/8500, G 20/2778, L 13/1769, M 38/2077, N 12/2571, F 36/2273,
-Y 5/2091, K 10/773. Short #26 cuts after the extra Arg (KRR↓AD), whereas
-long #38 cuts before it (YKR↓RAD). The Results supersede the generic Table 2
-footnote. P2′ values are A 77/8500, L 128/5800, F 58/1286, Y 46/1286,
-K 0.53/857, R 6/1571. Short Gly has no Table 4 entry. Met and Asn have
-measured short values (26 and 31) and reported slow long hydrolysis without
-quantifiable kinetics. Long F/Y is tied as printed. Short F/R and Y/R are
-9.67 and 7.67, respectively, and both become 0.819 on adding Tyr. The only
-P1′ fivefold survivor is E/K. The P2′ survivors are A/K, A/R and L/K.
-Ratios share rows. Sample counts describe the assayed reporters. The paper
-provides no pairwise confidence intervals.
+The P1′ survivor is E/K. Short Arg #26 is cut at KRR↓AD, whereas long
+#38 is cut at YKR↓RAD, as the Results specify despite the Table 2 footnote.
+The P2′ survivors are A/K, A/R and L/K. Short F/R and Y/R are 9.67 and
+7.67; both become 0.819. Long F and Y tie at 1286 mM⁻¹ s⁻¹. Short Gly has
+no long counterpart. Long Met and Asn hydrolyzed too slowly to quantify.
+Across all eight P2′ identities assayed in both contexts, 12 short contrasts
+exceeded fivefold: three persisted, six failed, and M/K, N/K and N/R remain
+unknown. **At most 6/12 could persist at the printed short point estimates.**
+Including the missing Gly adds four unknowns (bounds 3/16–10/16). These
+dependent comparisons are descriptive. Reconstructing ratios from printed
+turnover and Michaelis constants preserves the classifications. The wider
+hypothetical scenario allowing each kinetic component to vary by ±5% can
+yield 7/13 after reselecting the qualifying short comparisons. That is a
+sensitivity result, not an estimated probability. [Aligned numerical rows
+and sensitivity calculation](https://github.com/VivekVardhanArrabelli/catalytic-earth/blob/1d0926fe45261c6fe23005aa5a477aefbc1f22f7/work/handoff.md).
 
-Including long reporters assayed too slowly for fitted constants changes
-the denominator. Among the eight P2′ identities assayed in both backgrounds,
-12 short comparisons exceed fivefold. Three persist, six fail and three
-are unresolved (M/K, N/K, N/R). Thus at most 6/12 could persist. Adding
-Gly, which was absent from the long panel, introduces four more unknowns
-(G/K, G/R, G/M, G/N): the nominal range is 3/16 to 10/16. Treating either
-absence or slow hydrolysis as zero would change the question. Reconstructing
-from rounded turnover and Michaelis constants preserves all 43 complete-case
-direction/tie classifications and fivefold flags. Individual fitted uncertainties
-and covariances are unavailable.
+**Simple empirical comparison.** Hold out each of 12 nonreference identities
+within its position (seven P1′, five P2′), using the shared #6/#7 controls.
+Mean absolute error predicting long reference-relative log₂ efficiency was
+0.521 for the median long change among the remaining identities, 1.248 for a
+fitted short-to-long slope through the origin, and 1.379 for copying the short
+change. The simple median got 12/12 directions; copying got 11/12. All
+12 long variants fell below their reference. The two prose-only short P3′
+examples (Ser and Ala) both reversed relative to Asp. The authors selected the
+top two short activities and gave no individual short bond assignments for
+them, so these add no matched-bond validation cases. Uncertainty in a shared
+fluorescence multiplier for each background cancels in the within-background
+rank and fivefold comparisons. The corresponding fluorescent product is
+Abz–KR or Abz–YKR. Variant-specific net fluorescence changes would be a
+different issue; individual molar dequenching factors are not given.
 
-The claim of at most half applies to the published point estimates.
-Allowing every efficiency to vary independently by ±5% around its printed
-value, with each reporter's value shared across its pairs, still permits
-at most half even if the short qualifying set is reselected. A wider
-illustrative envelope allowing both turnover and KM to move by ±5% can
-admit a 7/13 majority if both slow long values take favorable values.
-One joint short-row example (mM⁻¹ s⁻¹) is M 28.83, N 34.54, R 5.59
-and L 116.21. M/R then joins the short qualifiers. The two slow long
-rows would each need to exceed long R by at least fivefold. These are
-mathematical sensitivity scenarios, with no claim that a favorable
-unmeasured rate is likely or that the envelopes are confidence intervals.
-
-**Do short preferences improve prediction?** For 12 reference-relative
-substitutions (7 P1′, 5 P2′) hold out one identity at a time within position.
-Use log₂ efficiencies relative to the shared short #6 and long #7 controls.
-Copying the short change gives mean absolute log₂ error 1.379. Fitting
-one slope through the origin to the other identities gives 1.248. The
-median long change among the other identities gives 0.521 (P1′ 0.395,
-P2′ 0.696). The short-blind median gives 12/12 directions, copying gives
-11/12. The reference wins every long comparison here. An in-panel result
-with shared controls does not calibrate the pilot, which varies upstream P2.
-
-Two reported P3′ examples challenge directional transfer outside this
-calculation. The prose gives short Ser and Ala efficiencies of 186 and 111,
-above the Asp reference at 77. In Table 5, Ser and Ala are 3222 and 1214,
-both below Asp at 8500. Copying the short direction misses both. The authors
-selected the two highest short activities and did not tabulate those products'
-bond assignments; these examples are excluded from the matched-bond totals.
-
-**Which P2 Lys/Thr values are independently matched?** The original
-[Brenner & Fuller Table 3, NIH scan](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f19a/48357/4ca949414ce2/pnas01077-0141.png)
-has ten rows. Rows 2 and 8 are Boc–Leu–(Lys/Thr)–Arg–MCA. Row 9
-is Boc–Gln–Gly–Arg–MCA. There is no row 13 or second matched Lys/Thr
-pair. Both workers checked the raw scan after a conflicting web rendering.
-The author-hosted PDF has SHA-256
+**Evidence at upstream P2.** The original Brenner & Fuller Table 3 has ten
+rows. In matched Boc–Leu–(Lys/Thr)–Arg–MCA reporters, rows 2/8 give
+5,900,000/22,000 M⁻¹ s⁻¹ (268-fold) and turnover 23/18 s⁻¹ (1.28-fold).
+The apparent inverse-KM ratio is 800/3.9 ≈ 205. A conflicting web rendering
+that implied a second matched pair was rejected against the raw PDF and
+the independent NIH scan. The author PDF's SHA-256 is
 `ad9098791e50f53afa8f1c7c90bc47dd9c268829a8c9ef2c6ee115cc4dc3feeb`.
-Reading only the cell-free vertical axis of [Bevan Fig. 4A](https://brennerlab.net/files/bevan98.pdf#page=5),
-the two Thr points are approximately 0.039 and 0.016 relative to Lys
-(about 26-fold and 64-fold). The raw figure's ticks are 67.5 pixels per
-decade on the inspected crop. Neither point reproduces 22,000/5,900,000
-(0.00373). The caption names two distinct Thr substrates and pools published
-and unpublished sources without assigning each point a particular sequence
-and Lys denominator. These support the direction and exceed fivefold on
-their MCA scales. Their statistical independence from the original table
-and the number of additional strictly matched contrasts are unknown.
+The two Thr points in Bevan Figure 4A indicate about 26- and 64-fold
+on the published MCA plot. The caption does not map each point to
+its particular Lys denominator and source. Figure 4B has **no Thr**;
+the point near 0.15 is Pro. Of four shared P2 identities (K/R/P/norleucine)
+five of six plotted directions and four of five short fivefold preferences
+persist across MCA and internally quenched reporters. P/norleucine falls
+from about 6.5 to 2.45; K/R reverses slightly without pointwise uncertainty.
+These shared-label contrasts cannot calibrate P2 Lys/Thr on an Arg–Ser bond.
+[Original Table 3](https://brennerlab.net/files/brenner92.pdf#page=4) ·
+[NIH scan](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f19a/48357/4ca949414ce2/pnas01077-0141.png) ·
+[Bevan Figure 4](https://brennerlab.net/files/bevan98.pdf#page=5).
 
-**Transfer at P2 itself.** Four shared P2 identities in Figure 4 give six
-plotted contrasts. Five keep their direction across the MCA and internally
-quenched formats. Selecting either short Arg point, four of the five short
-fivefold contrasts stay fivefold: K/P, K/norleucine, R/P and R/norleucine.
-P/norleucine falls from approximately 6.5 to 2.45. The first value lies
-near the boundary on the scale of the plotted symbols. K/R reverses slightly.
-These counts refer to normalized points on the graph. Their comparisons share
-residues and controls, and individual reporter backgrounds are incompletely
-specified. Thr has no internally quenched point. These are closer to the
-pilot in position, but they cannot supply its missing Lys/Thr ratio.
+A decline from 268-fold to below fivefold requires >53.6-fold attenuation.
+Two measured P2′ comparisons show that scale (F/K 72.9-fold; Y/K 57.8-fold),
+driven primarily by turnover differences. This numerical comparison does
+not transfer their kinetic mechanism to upstream K/T. Manfredi #31 supplies
+direct evidence for Arg–Ser cleavage on a different reporter (2.7 s⁻¹ and
+1.286 × 10⁶ M⁻¹ s⁻¹). The withdrawn Figure 4B claim, earlier panel-coverage
+results, source-limited Rockwell table, Komano yapsin column and Mizuno
+4.5-hour endpoint remain as recorded. [PR #155](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/155) ·
+[PR #156](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/156).
 
-**How large a context effect would matter?** A 268.18-fold ratio requires
-an attenuation greater than 53.64-fold to fall below fivefold. Among the
-quantified downstream reporter pairs, adding Tyr attenuates the P2′ Phe/Lys
-preference from 109.43 to 1.501 (72.93-fold), and Tyr/Lys from 86.79 to
-1.501 (57.84-fold). The largest P1′ attenuation is 7.65-fold (Met/Tyr).
-These are observed changes in other comparisons. They establish neither
-a bound nor a correction factor for an MCA-to-peptide P2 Lys/Thr transfer.
+**What a product signal can establish.** The fixed parents release the same
+SAGTLE. Its molar slope c alone cannot assign a cut. The two distinct N
+products identify the parent and intended cleavage. Under a verified
+one-product-per-cut balance with stable products and stationary intermediate
+inventories, one calibrated K-specific N slope n plus the calibrated common
+slope suffices: the T-specific flux is c−n, and the fivefold criterion is
+6n−5c ≥ 0 for positive total flux. Direct initial slopes refer to sustained
+initial turnover after any burst and before appreciable depletion. An earlier
+cleavage downstream can leave the entire N sequence intact, so a late N
+signal alone does not prove the first cut on an intact parent. In the simple
+alternative-substrate model the initially equimolar flux ratio equals the
+specificity-constant ratio. A single paired endpoint can also estimate it
+as ln(fK)/ln(fT) under exclusive irreversible intended cuts, where f is
+the fraction remaining. No such fixed-pair endpoint was recovered. The
+original 1992 Fig. 5 burst is from a different MCA reporter. For the matched
+MCA K/T rows the equal-concentration separate-reaction rate ratio modeled
+from their printed parameters crosses fivefold near 269 µM. That is not
+a measured competition result. [Competition kinetics](https://doi.org/10.1042/bj2110511).
 
-For F/K and Y/K the short-to-long changes are primarily in turnover:
-the respective turnover ratios fall from about 333 and 600 to 0.75. The
-apparent inverse-KM contributions move in the opposite direction. In the
-actual upstream K/T MCA contrast, the turnover ratio is 23/18 = 1.28 and
-the inverse-KM ratio is 800/3.9 ≈ 205. A large change at P2′ demonstrates
-a possible scale of context dependence without identifying the physical
-cause of the upstream Lys/Thr result.
+**What Winter's yeast-control signal resolves.** Eight observed cuts map
+to seven standard reference parents. Two are adjacent on TDP178. The site
+after residue 12 first appears at 15 minutes and the site after 11 at 240
+minutes. The figure lists first detection, without a diagnostic fragment
+spectrum, area or molar slope. The filename workbook maps T20141003-12/13,
+-14/15 and -16/17 to the 15-, 60- and 240-minute yeast samples; -10/11 to
+the 240-minute no-enzyme control; and -19/20 and -21/22 to the two EDTA
+conditions. There is no listed time zero. The deposit has no processed
+peak files or indexed spectra. Its one- and five-minute sublibrary data
+belong to a different arm. [Fig. S3A](https://pmc-oa-opendata.s3.amazonaws.com/PMC5021810.1/mbo004162993sf3.tif) ·
+[Filename map, MSP-MS G2:H15](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000079564%2Fother%2FWinter_etal_MS_filenames.xlsx) ·
+[MassIVE deposit](https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=e307472b361e4f39bc5db44e2ac48e14).
 
-**Follow-up on matched peptide-bond data.** The coauthors' later Table II,
-set A, lists the Tyr–X–Arg↓Glu reporter series with seven P2 residues
-including Lys. Thr is absent. Its kinetic column is for yapsin 2. This
-cross-check of substrate identities supplies no Kex2 Thr rate or upper bound.
-[Komano et al., Table II](https://pubmed.ncbi.nlm.nih.gov/10446224/).
+The native 15-minute method in both files specifies a 325–1500 m/z survey
+and rejects singly charged and unassigned precursors for fragmentation.
+DW and its permitted oxidized form are both below the window at 2+. The
+singly charged oxidized ion could enter the survey but is rejected from
+CID. Consequently a conventional, correctly assigned site-12 spectrum
+must come from a fragment ending at 12 and spanning the intact bond at 11.
+All seven eligible N-side sequences are unique in the standard reference
+after collapsing Ile/Leu/norleucine. **On at least some molecules, site 12
+was cut while bond 11 was still intact**, conditional on the published
+assignment and correct precursor selection. A more upstream cut could
+have preceded both. The site-11 N product can arise in either order.
+No first-pathway fraction or kinetic ratio follows. Under the checked selection settings, calculated precursor
+classes overlap across detection bins (three N-only in each; one
+both-eligible at 15 minutes, one C-only at 240). For the absent fixed pair,
+both calculated N products would pass these m/z and charge settings at 2+,
+whereas common SAGTLE would not. Eligibility supplies no evidence of actual
+ionization, identification, calibration or rate. [Verified 15-minute RAW
+header](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000079564%2Fraw%2FT20141003-13.RAW).
 
-Winter et al., Fig. S3A, shows eight dibasic cuts by recombinant baker's
-yeast Kex2 in a 228-peptide mixture. None of the eight has Ser immediately
-after the cut. The published standard panel contains 12 Arg–Ser windows
-and zero Lys–Arg–Ser or Thr–Arg–Ser windows. The counts agree across a
-December 2016 Table S5 (Reference set, A3:A2966), a 2017 source FASTA
-(228 unique 14-mers), and an independent count of the standard panel CSV.
-Thus there is no measured Lys/Thr comparison here. Absence from the input
-panel supplies no rate bound. Fig. S3A identifies positives. Winter's
-supplemental workbook has no complete run-specific input list. The eight
-mapped sites are consistent with the published library. The 2015 library
-paper confirms the 124 + 104 design but its deposited supplements omit
-the full manifest. [Original library source](https://doi.org/10.1073/pnas.1507082112).
-[Winter et al., Fig. S3A](https://doi.org/10.1128/mBio.01514-16)
-· [2016 reference set, Table S5](https://doi.org/10.1371/journal.ppat.1006051.s018)
-· [2017 input library](https://doi.org/10.7554/eLife.27364.007)
-· [Panel CSV](https://github.com/baynec2/mspms/blob/7a25e29f5504ed6c2bb3516e977cfe487617cdce/inst/extdata/peptide_library.csv).
+The same native selection was verified in the first 240-minute file (-16).
+File -17 was rate-limited on retry; its instrument settings remain
+unverified. Both early files were verified, so that gap does not change
+the conditional 15-minute inference. No spectrum identity, quality score
+or ion area was recovered. Total native RAW payload read was 1,212,416
+bytes across -12, -13 and -16, plus the separate 36,964-byte map. SHA-256
+for the first 81,920 bytes of -13 and -16 respectively:
+`eebe1509a41cf9bb58543ea0d7eebbdbb74aad532dcfdf177d6716a537797993`
+and `2ef2de874d2c9662456a81375dc04977d3676843aa967f47b9d38214e8012b4c`.
+Their native charge-1 rejection entries start at bytes 46,608 and 46,610.
 
-The partially purified, detergent-solubilized yeast membrane preparation in
-Mizuno et al., Table 2, gave 92.8% for Boc–Leu–Lys–Arg–MCA relative to
-Boc–Gln–Arg–Arg–MCA at 100%. This is relative AMC release at 4.5 hours.
-The panel has no P2 Thr. It gives no absolute initial rate for either peptide.
-[Mizuno et al., Table 2](https://pubmed.ncbi.nlm.nih.gov/2647083/).
+**Which kinetic parameter transfers?** On the already-measured yeast Kex2
+P1-Lys reporters in Rockwell & Fuller Table III, P4 norleucine versus Ala
+gives a 2.6/0.12 = 21.7-fold amide turnover contrast and 38/44 ≈ 0.86 for
+ester turnover. The authors characterize the ester rates as essentially
+equal. Their amide turnover readout reflects acylation and the ester
+turnover readout reflects deacylation; N-terminal caps and pH also differ.
+The calculated amide specificity-constant contrast is about 149-fold.
+Table III does not supply the two ester Michaelis constants. To retain
+fivefold at the observed turnovers would require KM(Ala)/KM(Nle) ≥ 5.79.
+The earlier [ester paper](https://pubmed.ncbi.nlm.nih.gov/10790301/)
+could not be verified at row level for both esters. A secondary record
+labels its individual KM as an amide; it cannot fill the gap. [Original
+JBC Table III and footnotes](https://doi.org/10.1074/jbc.M105782200).
 
-**Readout for the fixed pair.** Compare the initial formation rates of the two
-distinct N-terminal products, GASLSKR (target) and GASLSTR (comparator), in
-the same initially equimolar mixture. Report both slopes in molar concentration
-per time, the Lys/Thr ratio and its uncertainty. If the comparator is below a
-quantified rate limit, retain that bound when evaluating fivefold. Both peptides release
-the same C-terminal fragment, `SAGTLE`, so its signal alone cannot identify
-which substrate was cut. Under simple competition at one active site, matched initial substrate
-concentrations make the rate ratio equal to the ratio of the two specificity
-constants. Directly measured rates require no fit of either Michaelis constant.
-Separate reactions could supply supporting data, but would leave performance
-in the mixture open. Keep a nondetection as a bound. [Cornish-Bowden, 1984](https://pubmed.ncbi.nlm.nih.gov/6748701/).
+**Run receipt and recovery.** The preceding 07:11 Chicago slot
+(`a12ce15c-11a4-832b-bf81-0f228ee2cb7f`) actually ran
+07:11:23.384–07:12:21.005, 57.62 s. It has no attributable scientific worker,
+calculation or shared checkpoint in the accessible record. The separate
+[recovery analyst](https://chatgpt.com/c/6b180208-c10c-83e9-bd40-5a458ea361b8),
+turn `01a255f6-e93a-7669-99a9-f6bbd3b8a385`, was credited with the 1/6
+P1′ result. This run independently reproduced it. The previously reported
+nine-run global standby is superseded; the closed searches and missing
+fixed-pair assay are preserved.
 
-Use initial molar slopes after any rapid transient and before appreciable
-substrate depletion. In the original [1992 Fig. 5](https://brennerlab.net/files/brenner92.pdf#page=4),
-a separate MCA reporter gave a 10.3 ± 0.1 pmol burst intercept with 10.0
-pmol enzyme; the subsequent linear slope is a different quantity. For
-the 1992 matched MCA pair, the fitted equal-concentration *separate*
-reaction rate ratio is (23/18)(800+s)/(3.9+s), with s in µM. It crosses
-fivefold at about 269 µM. The simultaneous-competition calculation
-cancels the common denominator. Neither calculation is a measured mixture
-result. Manfredi identifies cleavage products by chromatographic comparison
-with standards, sometimes supplemented by sequencing or mass spectrometry.
-Its fluorescence kinetics are individual-substrate measurements.
+This run `20261208T141141Z-panels`, epoch 19, started at 08:11:41 Chicago
+from main `d828cd010812ab88b2fcd7da604f1054f86e2598`.
+[Durable coordinator](https://chatgpt.com/c/6b18102f-edc8-83e9-8aa5-f04ed1d7709a)
+alone wrote to shared state. The [scientific lead](https://chatgpt.com/c/6b1810aa-5854-83e9-8254-948c8069b0a6)
+(`/root/science`) computed the reporter comparisons, bounds and fragment
+assignments. The [read-only reviewer](https://chatgpt.com/c/6b1810b4-75cc-83e9-b452-1c743dbc80ae)
+(`/root/review`) checked the preceding slot, independently reproduced
+the comparison and verified the native RAW method. Both accepted structured
+requests for `gpt-6.2-astra`, reasoning effort `max`, and returned
+calculations or source observations. The interfaces exposed their requests,
+distinct executor thread IDs and results, without a separate serving-model
+attestation. The scheduler marked the slot failed at 08:41:44 (30 min 03 s);
+the underlying coordinator and both workers continued. Intermediate saves
+and the amended live task are recoverable through [PR #157](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/157).
 
-Under a verified molar balance with stable primary products, the initial
-common-product slope c is the sum of the two intended fluxes. If n is the
-K-specific product slope, the T-specific flux is c−n. K is at least fivefold
-faster precisely when 6n−5c ≥ 0, for positive total flux. A positive lower
-bound on this contrast suffices even if a ratio estimate is unstable.
-This interpretation requires evidence for calibration, correct cut identity
-and closure. The shared signal by itself cannot allocate the flux. The
-[Winter Fig. S3A](https://doi.org/10.1128/mBio.01514-16) bars for the eight
-yeast Kex2 reporter sites encode the time a cleavage was first observed;
-four first appear at 15 minutes and four at 240 minutes. Detection bins
-do not provide these molar slopes.
+In the same study, Table I has a genuine N-terminal cap comparison on one
+P1-Arg MCA peptide with fixed Nle–Tyr–Lys–Arg. The measured Z/Ac
+deacylation ratios are 19/15 = 1.27, 27/4.7 = 5.74 and 87/45 = 1.93
+in its three respective condition columns. Direction persists in all
+three; only one point estimate reaches fivefold. The 21°C measurements
+use different acquisition procedures across caps. Two separate lower
+bounds on acylation and binding cannot be divided to estimate specificity.
 
-An alternative model-based interpretation exists for an archived quantitative
-competition endpoint. If each parent is consumed only by its intended
-irreversible cut, relative kinetics stay constant and the substrates share
-free enzyme, let fK and fT be their fractions remaining at one common time.
-Integrating the alternative-substrate equations gives r = ln(fK)/ln(fT),
-so r ≥ 5 iff fK ≤ fT⁵ (both fractions strictly between zero and one).
-For example, fT = 0.8 and fK = 0.32768 give r = 5 but the accumulated
-product ratio is only 3.36. No such paired fixed-substrate fractions have
-been reported in the checked evidence. Direct initial slopes avoid the
-integrated model assumptions. [Competition kinetics](https://doi.org/10.1042/bj2110511).
+Source work and scientific review ran through about 09:02 Chicago, roughly
+50 minutes after slot start, with coordination, retrieval and a rate-limit
+cooldown interleaved. Worker CPU time is unavailable. Publication and CI
+waiting are separate from this elapsed research interval.
 
-**Run receipt.** Run 20261208T040711Z-kex2 (epoch 18) began at 04:07:11 UTC
-on December 8, base `f32daaa6`. The prior scheduled run lasted 8 min 55 s
-and stopped for an assay before checking the reporter label. After the
-correction in PR #155, this run reopened the matched-panel question.
-The directly rendered 1992 PDF and an independent NIH scan confirmed the
-MCA table values. That search for a direct matched measurement is closed.
-The December 8 owner correction supersedes the earlier global watch.
-Continuation is [PR #156](https://github.com/VivekVardhanArrabelli/catalytic-earth/pull/156).
-
-**Winter yeast-control evidence.** The eight reported yeast Kex2 cuts in
-[Fig. S3A](https://pmc-oa-opendata.s3.amazonaws.com/PMC5021810.1/mbo004162993sf3.tif)
-map to seven parents in the published standard reference. Two are adjacent
-on TDP178, at positions 11 and 12. The first-observed bins are 240 and
-15 minutes respectively. Under a model restricted to these two measured
-cuts, intact N12 supports a first cut at 12, and the complementary RDW
-supports a first cut at 11. N11 and DW can also form after a second cut.
-RDW is isobaric with a different reference peptide's terminal DWR. The
-figure gives site windows and detection times, without identifying the
-supporting terminal ion or its abundance. The paper's allowed Trp oxidation
-would put singly protonated oxidized DW above 325 m/z even though unmodified
-DW is below it. Eligibility for fragmentation does not establish detection.
-
-All eight *calculated* N-terminal products have unique unmodified elemental
-formulas among either-terminal fragments of the 228-member reference
-assuming the same terminal chemistry. Only two of eight C products do.
-This statement concerns possible signals in the reference panel; it cannot
-assign a historical peak. For the fixed pilot pair, both C products are
-the same molecule. The two distinct N products identify the parent and
-intended cleavage, although a later cut on an already shortened parent can
-also produce an intact N fragment.
-
-[MassIVE filename map](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000079564%2Fother%2FWinter_etal_MS_filenames.xlsx),
-MSP-MS sheet G2:H15, links the yeast samples to T20141003-12/13 (15 min),
--14/15 (60 min), -16/17 (240 min), -10/11 (no enzyme, 240 min), and
--19/20 and -21/22 (EDTA, 15 and 240 min). There is no listed t0. The
-[deposit](https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=e307472b361e4f39bc5db44e2ac48e14)
-has 70 raw files and a filename workbook, with no processed peak table.
-The 12 yeast/control files are 94.9–102.8 MiB apiece. The one- and five-minute
-data and quantitative sublibrary analysis in the paper belong to another arm.
-No yeast-control peak intensities were attributed from that arm.
-
-**December 8 recovery and current question.** The 07:11 Chicago slot
-(`a12ce15c-11a4-832b-bf81-0f228ee2cb7f`) ran 13:11:23.384–13:12:21.005 UTC
-(57.62 s). There is no attributable calculation, worker ID, control lease
-or scientific commit for that slot. The separate [recovery analyst](https://chatgpt.com/c/6b180208-c10c-83e9-bd40-5a458ea361b8),
-turn `01a255f6-e93a-7669-99a9-f6bbd3b8a385`, was credited in the live
-handoff with the P1′ 1/6 result. This slot independently reproduced it.
-Run `20261208T141141Z-panels` (epoch 19, base `d828cd0`) started
-14:11:41 UTC. Durable coordinator `6b18102f-edc8-83e9-8aa5-f04ed1d7709a` owns the writes.
-Read-only workers `/root/science` (thread `6b1810aa-5854-83e9-8254-948c8069b0a6`)
-and `/root/review` (thread `6b1810b4-75cc-83e9-b452-1c743dbc80ae`) were
-requested with structured model `gpt-6.2-astra` and effort `max`.
-Both returned source observations and calculations. The dispatch receipts
-expose those requests and task paths, without separate serving-model
-attestations. The scientific lead computed the table and held-out comparison;
-the reviewer independently checked the counts, preceding slot, MCA figure and
-attenuation. The censoring analysis above and product-readout comparisons are complete.
-The scheduler recorded failure at 14:41:44 UTC after 30 min 03 s while
-the underlying coordinator and workers continued. The live task was
-updated and reread at 14:44 UTC. PR #157 is an intermediate branch save.
-The current bounded question is whether the confirmed 15-minute yeast
-control's accessible instrument metadata specifies the charge-selection
-rule needed to exclude a competing fragment assignment. No worker is
-declared terminal by this checkpoint. Keep the membership search closed.
-
-**Continuity.** Cloud run 20261208T031340Z (epoch 16) saved PR #154.
-Correction run 20261208T032147Z-kex2-figure-correction (epoch 17) started
-from `3021a8eefe90f2c43903aa5ce250dcc51f3c11fa`. Two readers inspected the
-published figure independently. See [ER-015](../ERRATA.md#er-015--kex2-threonine-in-bevan-figure-4b).
+**Next consequential question.** In the same published P1-Arg synthetic
+reporters, do the directly observed, unsaturated stopped-flow traces and
+reported substrate concentrations constrain the acylation efficiency
+(k2/KS under the authors' model) more tightly than the separate lower
+bounds in Table I? Check which data are plotted, fitted, or only described,
+instrument dead time, identifiability and units; compare any defensible
+estimate with the simplest measured steady-state specificity rule.
+Figure 3A plots fitted burst k_obs versus concentration for the Z-capped
+reporter; 3B replots the same observations. Figure 1 gives two sample
+traces, while Figure 2 gives steady-state velocities from that experiment.
+There is no corresponding Ac burst series plotted. Use Figure 2 as the
+same-reporter empirical cross-check and retain that attribution limit.
+Stop that inference if the observations identify only a bound or if the
+needed trace/points are absent. Do not repeat the completed cap-ratio
+calculation, divide two lower bounds, or impute an ester KM. This can
+clarify what kinetic information transfers from the already measured
+reporters; it cannot establish either rate on the fixed pair.
 <!-- current-research-handoff:end -->
 
 ## Historical handoffs — superseded as an execution queue
