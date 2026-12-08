@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-salt-thermal-dec08",
+    "repository_commit": "d179376912a46f6f5de1d184079b2d74d7789f3f",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 23,
