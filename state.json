@@ -10,8 +10,8 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-fixed-pair-evidence",
-    "repository_commit": "016ad58e34b82309f0d4d788ce7bc2db16463d74",
+    "repository_branch": "main",
+    "repository_commit": "d828cd010812ab88b2fcd7da604f1054f86e2598",
     "workers_terminal": true
   },
   "coordinator": {
