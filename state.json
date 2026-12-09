@@ -1,5 +1,5 @@
 {
-  "active_run_id": null,
+  "active_run_id": "dec08-1811",
   "budget": {
     "calendar_month_cap_cents": 5000,
     "currency": "USD",
@@ -15,14 +15,14 @@
     "workers_terminal": false
   },
   "coordinator": {
-    "epoch": 28,
-    "heartbeat_at": null,
-    "lease_expires_at": null,
-    "owner": null
+    "epoch": 29,
+    "heartbeat_at": "2026-12-09T00:16:48Z",
+    "lease_expires_at": "2026-12-09T00:31:48Z",
+    "owner": "459013af-2fc0-832c-8e14-e9e0906efac0:9b3f6c75-e7d0-484b-b1a9-195ad1dc63b2"
   },
   "job": null,
   "job_history": [],
-  "phase": "idle",
+  "phase": "researching",
   "recovery": {
     "claimed_at": null,
     "previous_owner": null,
