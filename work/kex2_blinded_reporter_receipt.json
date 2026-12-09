@@ -1,0 +1,118 @@
+{
+  "schema": "private-custody-measurement-receipt-v1",
+  "salt": "c9635b1d19f45ca2eaeaf2e5d06e67507dc37c70dfb69a65d98f85b47abc4b1e",
+  "created_UTC": "2026-12-09T01:40:10.174438+00:00",
+  "worker": "6b18afa1-f7a0-83ea-ae1d-c26a7096d18b",
+  "experiment": "S-E6EC13",
+  "source": {
+    "DOI": "10.1021/acschembio.6b00547",
+    "PMID": "27977123",
+    "locator": "ACS Chemical Biology 2017, 12, p. 515, Table 2 and adjacent five-reporter paragraph. Authors identify Fig. S6 as the same experiment. Directly verified author-hosted page image.",
+    "canonical_URL": "https://doi.org/10.1021/acschembio.6b00547",
+    "author_PDF": "https://iverson.cm.utexas.edu/courses/310M/Handouts/146.%20Protease%20Substrate%20Profiling%20copy.pdf#page=6",
+    "recheck_limitation": "The paper attributes the experiment to recombinant yeast Kex2, in comparison to EBY100 yeast Kex2; NLM indexes S. cerevisiae. The source main text does not document reagent manufacturer, expression host or construct boundaries. The supplemental methods were not independently retrieved when sealing. No identity beyond the source attribution is claimed."
+  },
+  "bounded_route": "First 12 returned records for the neutral bibliographic discovery query on S. cerevisiae Kex2/yeast/soluble enzyme/in vitro/synthetic fluorogenic peptide specificity, maximum four candidate primary experiments in returned order, optional one primary citation if all already known. The first presented hit was this author-hosted original article. Stopped candidate selection here. Subsequent lookups identify this same article/supplement only. No new source panel was substituted.",
+  "independence": {
+    "documentary_evidence": "Authors explicitly state the five individual terminally dual-labeled reporters were synthesized and assayed with recombinant Kex2, list their original in vitro fit results and direct authorship of the experiments. Table 2 gives no attribution to an earlier measured table. It is distinct from the cellular experiment. Authors preselected two reporter identities from a randomized screen and included three control identities; this is a selected panel. The paper, institutional copy, related table text and linked Fig. S6 are one experimental series. Independent sample replication or multiple preparations were not established.",
+    "project_check": "Main 1d78177, event/row exposure ledgers, project assay/source records, all 14 historical Kex2 remote head handoff blocks, and PRs 153–167 visible descriptions/diffs checked for DOI/PMID, paper or assay descriptors, and individual reporter identities. No documented use of this assay, reporter set or numeric outcomes. Older project records specifically discuss Brenner Table 3, Bevan Fig 4A/B including Rockwell IQ data reused in 4B, Manfredi Tables 2–6/Fig 2, Antunes kinetic tables and temperature/pH figures, Mizuno Table 2, Fuller 1989 Fig 2, Rockwell single-turnover reports, the closed synthetic archive, and other older membrane/chromogenic reporter records. No inference that all tables in any prior paper were read. Prior YESS use in the project concerned another enzyme and a different dataset. Prior-study unit is original assay series, not a PDF copy or database link."
+  },
+  "assay": "Published terminally EDANS/DABCYL-labeled synthetic peptide reporters, assayed individually with recombinant laboratory yeast Kex2 by fluorescence in solution. Cores are the published reporter names, not full unreported linker structures. Source uses two alignments: for XXARR the last R is the putative P1; for XRPRA the penultimate R is the putative P1. The published register is a working alignment rather than independent site-specific mass spectrometric confirmation.",
+  "source_inclusion": "All four non-natural sampled reporters identified below. Two are individual members of the paper’s randomized selection, two are synthetic controls derived for that set. A fifth individually assayed control was taken from a natural, excluded biological source in the authors’ reference 26. Its sequence, kinetics and all comparisons involving it are omitted. All independent measurement units are individual reporter fits from the one in-solution series. No cellular rankings, multiple-construct assays, natural targets, or other proteases were used as outcomes.",
+  "reported_numbers": "Each numeric pair is [printed central value in stated units, printed absolute plus/minus amount]. Do not promote printed uncertainties to a confidence interval or recompute published ratios from kcat and KM. All permitted reporter outcomes, including qualitative nondetection without a bound, are included.",
+  "policy": "Within this one matched assay the endpoint is the published apparent kcat/KM in M^-1 s^-1 for fluorescence from individual reporter reactions. A higher value corresponds to faster dilute reporter turnover per enzyme and substrate. Compare reported central values with the printed plus/minus ranges. Call a resolved direction only if the entire range for one reporter is strictly above the other. Overlap or touching, missing quantitative bounds, or an unquantified nondetection leave the pair unresolved. A numerical censoring bound would have to separate the ranges. These are descriptive error ranges, not a confidence level. No standalone proof of exact product or scissile bond. Keep every pair when reporting coverage, treat paired comparisons as dependent within one experiment, and never infer fixed-mixture flux.",
+  "reporters": [
+    {
+      "id": "R-0586BA",
+      "published_core": "ALARR",
+      "source": "Table 2, data row 1",
+      "kcat_per_s": [
+        "0.72",
+        "0.04"
+      ],
+      "KM_uM": [
+        "2.44",
+        "0.07"
+      ],
+      "kcat_over_KM_per_M_per_s": [
+        "295000",
+        "11000"
+      ]
+    },
+    {
+      "id": "R-E3B2E2",
+      "published_core": "AAARR",
+      "source": "Table 2, data row 4",
+      "kcat_per_s": [
+        "0.025",
+        "0.009"
+      ],
+      "KM_uM": [
+        "4.75",
+        "0.21"
+      ],
+      "kcat_over_KM_per_M_per_s": [
+        "5260",
+        "50"
+      ]
+    },
+    {
+      "id": "R-2501AE",
+      "published_core": "LRPRA",
+      "source": "Table 2, data row 3",
+      "kcat_per_s": [
+        "0.098",
+        "0.01"
+      ],
+      "KM_uM": [
+        "3.68",
+        "0.24"
+      ],
+      "kcat_over_KM_per_M_per_s": [
+        "26600",
+        "2400"
+      ]
+    },
+    {
+      "id": "R-A02978",
+      "published_core": "ARPRA",
+      "source": "Text adjacent to Table 2 on printed p. 515, last of five assayed reporters",
+      "kcat_per_s": null,
+      "KM_uM": null,
+      "kcat_over_KM_per_M_per_s": null,
+      "observation": "No cleavage reported. No numerical upper bound for the specificity constant given in the article. Neither zero activity nor a strict quantitative rank is established."
+    }
+  ],
+  "cases": [
+    {
+      "id": "C-46BF49",
+      "A": "R-E3B2E2",
+      "B": "R-0586BA"
+    },
+    {
+      "id": "C-AC1088",
+      "A": "R-2501AE",
+      "B": "R-E3B2E2"
+    },
+    {
+      "id": "C-D6A0AE",
+      "A": "R-A02978",
+      "B": "R-2501AE"
+    },
+    {
+      "id": "C-C0CD98",
+      "A": "R-E3B2E2",
+      "B": "R-A02978"
+    },
+    {
+      "id": "C-60E7CC",
+      "A": "R-0586BA",
+      "B": "R-A02978"
+    },
+    {
+      "id": "C-5F13CF",
+      "A": "R-0586BA",
+      "B": "R-2501AE"
+    }
+  ]
+}
