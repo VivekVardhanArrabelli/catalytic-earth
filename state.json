@@ -10,8 +10,8 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": "codex/kex2-blinded-retrospective-dec08",
-    "repository_commit": "66db3bdd4a9a5788ce9b6776145f20ff50795931",
+    "repository_branch": "main",
+    "repository_commit": "1c1946c9d6d1597a55a98c14f37b1759d6025356",
     "workers_terminal": true
   },
   "coordinator": {
