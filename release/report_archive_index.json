@@ -4,12 +4,12 @@
     "202605": 95,
     "202606": 1152,
     "202609": 26,
-    "undated": 88
+    "undated": 87
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "8ddf65e1d11813234f523c5b1b2f3f24b89a2454dcd785dba46ddb7b48b50c7d",
-  "logical_bytes": 10847138,
-  "member_count": 1361,
+  "git_index_sha256": "ed8bc7a57869b37b82a27a327ce14c32be77535137a91a3fd4bb5d9c1a4e027d",
+  "logical_bytes": 10839891,
+  "member_count": 1360,
   "members": [
     {
       "bundle_group": "202605",
@@ -4051,8 +4051,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2097012,
-      "git_object_id": "e7e855960cbfd6b70b56ec88d7528d63f84d3977",
+      "bytes": 2097120,
+      "git_object_id": "0b4d0965f98e04f84101ee8a83a78bd50f7cc0ac",
       "path": "work/handoff.md"
     },
     {
@@ -4384,12 +4384,6 @@
       "bytes": 4172,
       "git_object_id": "06d3987bc4dcef8a9b33fb33cfdef3efb52b9771",
       "path": "work/june9_router_fold_fusion_readout_current702_20260628.md"
-    },
-    {
-      "bundle_group": "undated",
-      "bytes": 7355,
-      "git_object_id": "2416fc6963af25e5def2dde13d692a64ac88d27b",
-      "path": "work/kex2_blinded_reporter_receipt.json"
     },
     {
       "bundle_group": "undated",
@@ -8178,7 +8172,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "6af7aca694e984b94ea1ad4667e4fe3ec91d7f6af56a8270d442900d1dd73e98",
+  "membership_sha256": "05546ccfba725637d820c385a9a2350f447f992e11bbf2917b17ca8635d18cf7",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
