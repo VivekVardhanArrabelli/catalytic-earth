@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-joint-panels-dec08",
+    "repository_commit": "04773430d2d74f7c348dbe187fba962282fef8a8",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 28,
