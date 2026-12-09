@@ -4,12 +4,12 @@
     "202605": 95,
     "202606": 1152,
     "202609": 26,
-    "undated": 80
+    "undated": 87
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "ca35ebf71e9fb1445c68979f8d5f77e4809ae6b93aeb9eb21750494dbd2b979a",
-  "logical_bytes": 10739304,
-  "member_count": 1353,
+  "git_index_sha256": "3b941788ffde25d2ddbd18cdf96da6aaef272a2e0a1cbec56c2eb149fcc401da",
+  "logical_bytes": 10828829,
+  "member_count": 1360,
   "members": [
     {
       "bundle_group": "202605",
@@ -346,6 +346,12 @@
       "bytes": 8854,
       "git_object_id": "d330d55e84b5d43ef331c640df3eb8a3286a63ff",
       "path": "work/amr_enzyme_only_poc_scope_and_queue_20260528.md"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 3180,
+      "git_object_id": "bd9b901c31190b7e352cd8cdd19138201f940e97",
+      "path": "work/antunes_fig6_marker_extents.csv"
     },
     {
       "bundle_group": "undated",
@@ -4045,8 +4051,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2077653,
-      "git_object_id": "244fa7df7b679c19ea8ec55568e1e643d041f5ba",
+      "bytes": 2086058,
+      "git_object_id": "55e1225db687008c4005417c25da96d5340f9c87",
       "path": "work/handoff.md"
     },
     {
@@ -4378,6 +4384,42 @@
       "bytes": 4172,
       "git_object_id": "06d3987bc4dcef8a9b33fb33cfdef3efb52b9771",
       "path": "work/june9_router_fold_fusion_readout_current702_20260628.md"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 5060,
+      "git_object_id": "a1d94bc1cf151142882b0937b2c36c5f66263d3b",
+      "path": "work/kex2_native_80um_certificate.py"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 25689,
+      "git_object_id": "9bbf8611983280fae0eeaa1dfda215570e1bd150",
+      "path": "work/kex2_native_free_dose_certificate.cpp"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 20258,
+      "git_object_id": "e69242ff1ac81a3a9250879e44984b42054a828b",
+      "path": "work/kex2_tdp178_240min_scans.mgf"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 18563,
+      "git_object_id": "736e7b616c3f48b6cb825cdfc9e0e2df2597a810",
+      "path": "work/kex2_tdp178_site11_coisolation.mgf"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 1371,
+      "git_object_id": "71fac5cdeff86acec71411930dc13a65d98e9656",
+      "path": "work/kex2_tdp178_site12_ions.tsv"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 6999,
+      "git_object_id": "2f82be9acd0dbae34d9398997392c09a360b912d",
+      "path": "work/kex2_tdp178_site12_scans.mgf"
     },
     {
       "bundle_group": "undated",
@@ -8130,7 +8172,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "6f2ce663f0899ccba19a708c158f2492c838556213168107d06777b10c66b82f",
+  "membership_sha256": "30b1f61acfb93f07578e6aaa2ac0b7eb02a14b0f853ff0e7cf3a27d95c5821b5",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
