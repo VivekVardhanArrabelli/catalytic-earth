@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "main",
+    "repository_commit": "e8d7fe7ed51f35755419d22ae4e71540b658e16f",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 29,
