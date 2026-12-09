@@ -10,9 +10,9 @@
     "timezone": "America/Chicago"
   },
   "checkpoint": {
-    "repository_branch": null,
-    "repository_commit": null,
-    "workers_terminal": false
+    "repository_branch": "codex/kex2-measurement-access-dec08",
+    "repository_commit": "ce5110518f8165ca0a670fcabd916a7498df22a8",
+    "workers_terminal": true
   },
   "coordinator": {
     "epoch": 30,
