@@ -4,12 +4,12 @@
     "202605": 95,
     "202606": 1152,
     "202609": 26,
-    "undated": 86
+    "undated": 87
   },
   "current_storage_state": "Indexed and bundle-buildable. External upload remains blocked until a release destination is approved and rights checks pass.",
-  "git_index_sha256": "28b2a7226963a41fcc04911098569f84f18e99af43a0f252fbc403d60f1c188e",
-  "logical_bytes": 10805462,
-  "member_count": 1359,
+  "git_index_sha256": "3b941788ffde25d2ddbd18cdf96da6aaef272a2e0a1cbec56c2eb149fcc401da",
+  "logical_bytes": 10828829,
+  "member_count": 1360,
   "members": [
     {
       "bundle_group": "202605",
@@ -4051,8 +4051,8 @@
     },
     {
       "bundle_group": "undated",
-      "bytes": 2081254,
-      "git_object_id": "a39bfd0a37a549bc13871c5be19c7109f36f4ee3",
+      "bytes": 2086058,
+      "git_object_id": "55e1225db687008c4005417c25da96d5340f9c87",
       "path": "work/handoff.md"
     },
     {
@@ -4402,6 +4402,12 @@
       "bytes": 20258,
       "git_object_id": "e69242ff1ac81a3a9250879e44984b42054a828b",
       "path": "work/kex2_tdp178_240min_scans.mgf"
+    },
+    {
+      "bundle_group": "undated",
+      "bytes": 18563,
+      "git_object_id": "736e7b616c3f48b6cb825cdfc9e0e2df2597a810",
+      "path": "work/kex2_tdp178_site11_coisolation.mgf"
     },
     {
       "bundle_group": "undated",
@@ -8166,7 +8172,7 @@
       "path": "work/zinc_lyase_hydratase_under_cap_sourcing_current702_20260613.md"
     }
   ],
-  "membership_sha256": "44863f72fa883d1acbce4fff74b58124b99b60c83e7a7afab607bae7283322ff",
+  "membership_sha256": "30b1f61acfb93f07578e6aaa2ac0b7eb02a14b0f853ff0e7cf3a27d95c5821b5",
   "provenance": "Members are the exact Git-index blobs under work/. The deterministic ZIP is a release asset; Git history remains authoritative and is not rewritten.",
   "schema_version": "catalytic-earth.report-archive-index.v1"
 }
